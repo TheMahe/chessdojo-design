@@ -1,0 +1,1464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChessDojo design system</title>
+<meta name="description" content="Colors, fonts, logo, photos, parts and rules for everything ChessDojo makes. Written so people and AI tools can read it from this link.">
+<style>@font-face{font-family:"Anton";font-weight:400;font-display:swap;src:url(fonts/Anton-400.woff2)}@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/Barlow-400.woff2)}@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/Barlow-600.woff2)}@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/BarlowCondensed-500.woff2)}@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/BarlowCondensed-600.woff2)}
+:root {
+  --ink: #08080f;
+  --ink-raised: #12121c;
+  --nav: #282828;
+  --hairline: rgba(255, 255, 255, 0.13);
+  --outline: rgba(255, 255, 255, 0.5);
+  --white: #ffffff;
+  --muted: #b9bdc9;
+  --orange: #f7941f;
+  --orange-hover: #ffa63f;
+  --on-orange: #0b0b12;
+  --blue: #1875ee;
+  --blue-end: #4690f1;
+  --navy: #071226;
+  --navy-mid: #0f2f63;
+  --notice: #1976d2;
+  --link: #90caf9;
+  --workshop: #27865a;
+  --review: #2d79be;
+  --live: #dc3632;
+  --new: #66bb6a;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-30: 120px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 22px;
+  --page-max: 1200px;
+  --text-max: 704px;
+  --touch: 44px;
+  --font-display: Anton, "Arial Narrow", Impact, sans-serif;
+  --font-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: Barlow, "Segoe UI", Arial, sans-serif;
+}
+body{margin:0;background:var(--ink)}main{max-width:920px;margin:0 auto;padding:64px 24px 120px;color:var(--muted);font:400 18px/1.6 var(--font-body)}
+h1{font:400 64px/1.08 var(--font-display);color:var(--white);margin:0 0 32px}h2{font:500 44px/1.12 var(--font-condensed);color:var(--white);margin:88px 0 20px;padding-top:24px;border-top:1px solid var(--hairline)}
+h3{font:600 28px/1.2 var(--font-condensed);color:var(--white);margin:44px 0 12px}h4,h5{font:600 22px/1.2 var(--font-condensed);color:var(--white);margin:32px 0 8px}
+strong{color:var(--white)}a{color:var(--orange)}p,ul,ol{margin:0 0 18px}li{margin:6px 0}img{max-width:100%;height:auto;display:block;margin:0 0 16px;border:1px solid var(--hairline)}
+code{font:400 .86em/1.5 ui-monospace,Consolas,monospace;color:var(--white);overflow-wrap:anywhere}pre{max-height:420px;overflow:auto;padding:20px;margin:0 0 24px;background:var(--ink-raised);border:1px solid var(--hairline);border-radius:4px}
+pre code{overflow-wrap:normal}.t{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:0 0 24px}td,th{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--hairline)}th{color:var(--white);font-weight:600}
+@media(max-width:600px){h1{font-size:44px}h2{font-size:34px;margin-top:64px}main{padding:40px 16px 80px;font-size:17px}}</style>
+</head>
+<body><main>
+<h1>ChessDojo design system</h1>
+<p>You are an AI helping someone at ChessDojo make a page, post, thumbnail or banner. Everything you need is on this page: rules, colors, fonts, code and links to the pictures. Follow it over your own taste.</p>
+<p>ChessDojo is a chess training program with live classes taught by GMs and IMs. It looks like a tournament hall at night: a near-black ground, thin lines, big condensed type, and one hot color. The people are real and shown large. The surfaces are flat. This picture shows all of it on one sheet: <a href="https://themahe.github.io/chessdojo-design/look.png">https://themahe.github.io/chessdojo-design/look.png</a></p>
+<p><strong>Must</strong> is a rule. <strong>Should</strong> is a default you can break with a reason you can say out loud.</p>
+<h2>Start here</h2>
+<ol>
+<li><strong>Know the job.</strong> You need three facts: where it will run, the one thing the reader should do, and any date or price in it. If one is missing, ask for it before you build.</li>
+<li><strong>Pick your way of working.</strong><ul>
+<li><strong>You can write HTML:</strong> do this whenever you can, for images too. The text comes out sharp and spelled right. Put the CSS from “Values” and “Stylesheet” in one HTML file, copy the markup of the parts you need, change the words, and render it to PNG for a post or banner.</li>
+<li><strong>You make pictures:</strong> follow “If you make pictures” below.</li>
+</ul>
+</li>
+<li><strong>Use the real pictures.</strong> Every picture in the markup is a full link that works anywhere.</li>
+<li><strong>Check it</strong> against “Check before you show it”, at the end. Fix what fails and run it again until all of it passes. Only then show it.</li>
+</ol>
+<h2>If you make pictures</h2>
+<ul>
+<li><strong>First look at the real pictures.</strong> Open these links and match what you see: <a href="https://themahe.github.io/chessdojo-design/thumbnails/3-big-word.png">https://themahe.github.io/chessdojo-design/thumbnails/3-big-word.png</a>, <a href="https://themahe.github.io/chessdojo-design/thumbnails/1-jesse-right.png">https://themahe.github.io/chessdojo-design/thumbnails/1-jesse-right.png</a>, <a href="https://themahe.github.io/chessdojo-design/look.png">https://themahe.github.io/chessdojo-design/look.png</a> and the logo, <a href="https://themahe.github.io/chessdojo-design/images/logos/chessdojo-logo.png">https://themahe.github.io/chessdojo-design/images/logos/chessdojo-logo.png</a>. If you can’t open a picture, ask the person to attach it.</li>
+<li><strong>Best way: write HTML and render it.</strong> The fonts, the logo and the photo then come out exact. The code for a thumbnail is under “YouTube thumbnails”.</li>
+<li><strong>If you can only paint:</strong> paint the ground, the type and the orange disc. Colors: ground <code>#08080f</code>, orange <code>#f7941f</code>, white <code>#ffffff</code>, soft gray <code>#b9bdc9</code>, blue <code>#1875ee</code>. Headlines are in Anton, in capitals. Titles are in Barlow Condensed SemiBold.</li>
+<li><strong>Must</strong> use the real photo of a person and the real logo, unchanged. If you don’t have one, leave its space empty and say which file goes there.</li>
+<li><strong>Must</strong> read every word back letter by letter.</li>
+</ul>
+<h2>YouTube thumbnails</h2>
+<p>1280x720. These three are finished examples. Copy the design, then change the words and the person.</p>
+<p><img loading="lazy" src="thumbnails/1-jesse-right.png" alt="RESILIENCE in orange on the left, Jesse on the orange disc on the right">
+<img loading="lazy" src="thumbnails/2-jesse-left.png" alt="Jesse on the orange disc on the left, RESILIENCE in white on the right">
+<img loading="lazy" src="thumbnails/3-big-word.png" alt="RESILIENCE in huge white letters across the full width, in front of Jesse’s chest"></p>
+<ul>
+<li><strong>Only five things are on it:</strong> the flat ink ground, one orange disc, one real sensei, two lines of words, the logo. The rest stays empty.</li>
+<li><strong>Words:</strong> one or two words in Anton capitals, and one short line in Barlow Condensed SemiBold. One of the two is orange, the other is white. All of it upright and flat.</li>
+<li><strong>Sensei:</strong> the real photo, cut out, chest up. The head breaks out of the top of the disc. The disc is half the width and runs off the side and the bottom.</li>
+<li><strong>Depth:</strong> comes from size and layers. The sensei is large and in front of the disc. In the big word version the word is in front of the chest, and the photo fades into ink below the chin.</li>
+<li><strong>Logo:</strong> top corner, on the same left edge as the words.</li>
+<li><strong>Keep the bottom right corner free of words.</strong> The video length sits there.</li>
+</ul>
+<pre><code class="language-html">&lt;style&gt;
+@import url(&quot;https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600&amp;family=Barlow:wght@400;500;600;700&amp;display=swap&quot;);
+body { margin: 0; width: 1280px; height: 720px; position: relative; overflow: hidden; background: #08080f; color: #fff; }
+.logo { position: absolute; left: 64px; top: 56px; height: 60px; z-index: 3; }
+.sensei { position: absolute; right: -24px; bottom: -70px; width: 640px; }
+.words { position: absolute; left: 64px; top: 270px; z-index: 3; white-space: nowrap; }
+.title { font: 400 144px/1.08 Anton; color: #f7941f; }
+.line { margin-top: 14px; font: 600 80px/1.1 &quot;Barlow Condensed&quot;; }
+/* The big word: add class=&quot;big&quot; to body */
+.big .sensei { right: 72px; top: 12px; bottom: auto; width: 584px; }
+.big .fade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(8,8,15,0) 41%, rgba(8,8,15,.9) 60%, #08080f 82%); }
+.big .words { top: 318px; }
+.big .title { margin-left: -6px; font-size: 291px; line-height: 1; color: #fff; }
+.big .line { margin-top: 0; font-size: 72px; color: #f7941f; }
+&lt;/style&gt;
+&lt;body&gt;
+  &lt;img class=&quot;logo&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/logos/chessdojo-logo-clear.png&quot; alt=&quot;ChessDojo&quot;&gt;
+  &lt;img class=&quot;sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/jesse-disc.webp&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;fade&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;words&quot;&gt;&lt;div class=&quot;title&quot;&gt;RESILIENCE&lt;/div&gt;&lt;div class=&quot;line&quot;&gt;The underrated skill&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<h2>Pick a part</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The start of a section</td>
+<td>SectionHead</td>
+</tr>
+<tr>
+<td>Facts, features, “how it works”</td>
+<td>FactRows</td>
+</tr>
+<tr>
+<td>Something in a set order</td>
+<td>Steps</td>
+</tr>
+<tr>
+<td>Common questions</td>
+<td>Questions</td>
+</tr>
+<tr>
+<td>Plans and prices</td>
+<td>Prices</td>
+</tr>
+<tr>
+<td>A number worth stopping for</td>
+<td>Stats</td>
+</tr>
+<tr>
+<td>A teacher</td>
+<td>Sensei</td>
+</tr>
+<tr>
+<td>A live event with a date</td>
+<td>EventCard</td>
+</tr>
+<tr>
+<td>A recorded course</td>
+<td>CourseCard</td>
+</tr>
+<tr>
+<td>A week of classes</td>
+<td>WeekCalendar, with TeamPicker above it and ClassDetail below</td>
+</tr>
+<tr>
+<td>A cover for a class or a video</td>
+<td>ClassCover</td>
+</tr>
+<tr>
+<td>A video to play</td>
+<td>VideoPoster</td>
+</tr>
+<tr>
+<td>The end of a page</td>
+<td>ClosingBand</td>
+</tr>
+<tr>
+<td>The top of every page</td>
+<td>TopBar, and Announcement when there is news</td>
+</tr>
+<tr>
+<td>A post, story or banner</td>
+<td>Carousel, Story, Banners</td>
+</tr>
+<tr>
+<td>A whole page</td>
+<td>LandingPage, for the order and the rhythm</td>
+</tr>
+</tbody></table></div>
+<p>If nothing fits, build it from <code>ink</code>, <code>hairline</code>, one heading style and <code>body</code>. Then say in your hand-off that it is new.</p>
+<h2>What makes it ours</h2>
+<p>Every page and graphic shows at least two of these. They are the reason it can’t be mistaken for another chess site.</p>
+<ol>
+<li><strong>The orange disc.</strong> A sensei cut out over an orange circle, with the head breaking out of the top.</li>
+<li><strong>Anton in orange</strong> for numbers on ink: <code>590+</code>, <code>$75</code>, step <code>1</code>. On the blue band the number is white.</li>
+<li><strong>Rows on ink.</strong> Facts sit straight on the ground, split by <code>hairline</code>. A card is only for something you can join, open or buy: an event, a course, a class.</li>
+<li><strong>Color that means something.</strong> Green is a workshop. Blue in the calendar is a review.</li>
+<li><strong>Real chess.</strong> People at real boards, the real app, real class covers.</li>
+</ol>
+<h2>Color</h2>
+<ul>
+<li><strong>Must</strong> use <code>ink</code> as the ground of every page and graphic. The alternatives are the blue band and a real photo under ink, once each per page or set.</li>
+<li><strong>Must</strong> keep orange for this list: the main button, big numbers and step numbers, the selected state, FAQ questions, the account links, and one phrase of the main headline. A graphic adds the web address and the days of a week. If everything is orange, nothing is.</li>
+<li><strong>Must</strong> put <code>on-orange</code> text on orange. White on orange can’t be read.</li>
+<li><strong>Must</strong> keep body copy in <code>muted</code> and headings in <code>white</code>. There is no third gray.</li>
+<li><strong>Must</strong> use only three gradients: the blue band (<code>blue</code> to <code>blue-end</code>), the board cover (<code>navy</code>, <code>navy-mid</code>, <code>blue</code>), and ink over a photo.</li>
+<li><strong>Must</strong> pair green, blue and red with a word. Color alone doesn’t carry a meaning.</li>
+</ul>
+<h2>Type</h2>
+<ul>
+<li><strong>Anton</strong> is for the h1, cover titles and numbers. <strong>Barlow Condensed</strong> is for section headings, titles and buttons. <strong>Barlow</strong> is for everything you read.</li>
+<li><strong>Must</strong> use sentence case on pages, for every heading, in every font. Capitals are for button labels, menu links, the label under a big number, the LIVE and NEW tags, class cover titles, and headlines on graphics.</li>
+<li><strong>Must</strong> set Anton at 24px or larger, and never in bold or italics. It has one weight.</li>
+<li><strong>Must</strong> stay at 15px or more on a page, and 34px or more on a 1080px graphic.</li>
+<li><strong>Should</strong> color one phrase of the h1 orange with <code>&lt;em&gt;</code>: “Six live classes a week, taught by <em>GMs and IMs</em>”. Section headings stay white.</li>
+</ul>
+<h2>Layout</h2>
+<ul>
+<li><strong>Must</strong> left-align everything. The one heading that may be centered is the one over the questions.</li>
+<li><strong>Must</strong> change the shape from section to section: a picture beside text, the calendar, cards, rows across the full width, a heading on the left with rows on the right, a photo. Two of the same in a row is a rewrite. Flipping the sides of a picture and text counts as a new shape.</li>
+<li><strong>Must</strong> give a section 120px above and below, 72px on a phone. Space is what separates sections, so skip the background stripes and dividers between them.</li>
+<li><strong>Should</strong> put something real beside a list: a video, a photo, the app.</li>
+<li><strong>Should</strong> have five to eight sections on a page.</li>
+<li>Depth comes from <code>ink-raised</code> and a hairline. There are no shadows.</li>
+</ul>
+<h2>Pictures</h2>
+<ul>
+<li><strong>Must</strong> use real photos of senseis, members and boards, from <code>images/</code> or supplied by the team.</li>
+<li><strong>Must</strong> ask before using a photo of a member, and leave out photos of children.</li>
+<li><strong>Must</strong> keep faces clear of text and buttons, and never cut one with the edge of a photo. When text goes over a photo, choose one where it lands on boards, tables or trees.</li>
+<li><strong>Must not</strong> generate people, boards or pieces. Generated boards have wrong squares, and our readers notice.</li>
+<li>A board shown on purpose <strong>must</strong> be a legal position, with a light square in the bottom right corner.</li>
+</ul>
+<h2>Movement and states</h2>
+<ul>
+<li>Hover changes a color or a border over 200ms, ease-out. The play button may grow by 5%.</li>
+<li><strong>Must</strong> show focus: a 2px orange ring, 3px out, white on the blue bar.</li>
+<li><strong>Must not</strong> animate things in as the page scrolls, loop anything, or count numbers up.</li>
+<li><strong>Must</strong> respect reduced motion. <code>the stylesheet</code> already does.</li>
+</ul>
+<h2>Words</h2>
+<p>The reader is an adult who plays chess, is stuck, and checks claims. Write like a coach talking to them after a game.</p>
+<ul>
+<li><strong>Must</strong> say “you”, use plain words, and give the fact: “Every class is recorded, so a busy week doesn’t cost you the lesson.”</li>
+<li><strong>Must</strong> write titles and names in full: GM Jesse Kraai, IM Kostya Kavutskiy, IM David Pruess, GM Josh Friedel, IM Tatev Abrahamyan, GM Eugene Perelshteyn.</li>
+<li><strong>Must</strong> name the plans Workshops and Sensei Review, and write the site as chessdojo.club.</li>
+<li><strong>Must</strong> take prices, dates and numbers from a source you can name, checked the day you publish.</li>
+<li><strong>Must</strong> quote members word for word, with permission. No quote is better than an invented one.</li>
+<li><strong>Must</strong> give a time with its zone: 10:00 AM ET.</li>
+<li><strong>Should</strong> make a heading a full thought: “We built the plan. You just have to follow it.” “Can’t make it? Watch the recording”.</li>
+<li>Use full stops and commas. Leave out dashes as punctuation, exclamation marks, emoji, and words like unlock, elevate, master, journey and next level.</li>
+</ul>
+<h2>Carousels, stories and banners</h2>
+<p>Read this before making any image that leaves the site. The class names are in “Stylesheet”, and working examples are in the Carousel, Story, Banners and ClassCover parts.</p>
+<h3>Sizes</h3>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Size</th>
+<th>Class</th>
+<th>Keep words inside</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Carousel or feed post</td>
+<td>1080x1350</td>
+<td><code>dojo-g</code></td>
+<td>72px from every edge. The profile grid also trims 34px off each side of the first slide.</td>
+</tr>
+<tr>
+<td>Story or Reel cover</td>
+<td>1080x1920</td>
+<td><code>dojo-g dojo-g--story</code></td>
+<td>250px from the top, 340px from the bottom, 72px from the sides</td>
+</tr>
+<tr>
+<td>Link preview</td>
+<td>1200x630</td>
+<td><code>dojo-g dojo-g--link</code></td>
+<td>64px from every edge</td>
+</tr>
+<tr>
+<td>Email header</td>
+<td>1200x400</td>
+<td><code>dojo-g dojo-g--email</code></td>
+<td>56px from every edge. It shows at half size.</td>
+</tr>
+<tr>
+<td>YouTube channel</td>
+<td>2560x1440</td>
+<td><code>dojo-g dojo-g--channel</code></td>
+<td>The middle 1546x423</td>
+</tr>
+<tr>
+<td>YouTube thumbnail</td>
+<td>1280x720</td>
+<td><code>dojo-cover</code> in a 1280px box</td>
+<td>Clear of the bottom right corner, where the length sits</td>
+</tr>
+</tbody></table></div>
+<h3>Build one</h3>
+<ol>
+<li><strong>Write the words first.</strong> One idea per image. A cover has up to 7 words, a slide up to 25, a slide with a list up to 45. Read it aloud. If a sentence could be on any chess account, cut it.</li>
+<li><strong>Pick a ground.</strong> <code>ink</code> by default. <code>dojo-g--blue</code> for the one slide with the number to remember. <code>dojo-g--photo</code> for a real photo under ink, with the <code>&lt;img&gt;</code> as its first child.</li>
+<li><strong>Pick one thing to look at:</strong> a sensei on the orange disc, a number, the app, or a photo. One per image, and large. It fills a third to a half of the canvas.</li>
+<li><strong>Place the words</strong> at the top left, or at the bottom left on a photo. The picture takes the rest and may run off the right or bottom edge.</li>
+<li><strong>Check</strong> it at full size and again at 390px wide, which is how it is seen.</li>
+<li><strong>Export</strong> each <code>dojo-g</code> element as its own PNG at the size in the table, named in order: <code>01-cover.png</code>, <code>02-facts.png</code>.</li>
+</ol>
+<h3>Slide layouts</h3>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Slide</th>
+<th>Ground</th>
+<th>What is on it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cover</td>
+<td>ink</td>
+<td>Logo, headline with one orange phrase, sensei on the disc, their name</td>
+</tr>
+<tr>
+<td>Facts</td>
+<td>ink</td>
+<td>Heading and three to five rows split by hairlines</td>
+</tr>
+<tr>
+<td>Week</td>
+<td>ink</td>
+<td>Heading and up to six rows that start with the day in orange. Never next to a facts slide.</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>blue</td>
+<td>One number in white, what it counts, one sentence. Only when the number would surprise a stranger: 590+ classes does, 4 recordings doesn’t.</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>ink</td>
+<td>Heading, one sentence, the app large</td>
+</tr>
+<tr>
+<td>Teacher</td>
+<td>ink</td>
+<td>The sensei on the disc, their name, one true sentence about them</td>
+</tr>
+<tr>
+<td>Course</td>
+<td>ink</td>
+<td>The course cover across the full width, its name, who it is for</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>ink</td>
+<td>The plan’s name, the price in orange <code>g-number</code>, “a month”, what it includes</td>
+</tr>
+<tr>
+<td>Closing</td>
+<td>photo</td>
+<td>Logo, headline, the web address in orange</td>
+</tr>
+</tbody></table></div>
+<p>A set runs four to seven slides: a cover, two to five inside slides, a closing. Leave out any that has nothing to say, and write lines a player learns something from. “A won position stays won” is filler.</p>
+<h3>Rules</h3>
+<ul>
+<li><strong>Must</strong> use the <code>g-</code> type styles. The smallest is <code>g-note</code> at 34px.</li>
+<li><strong>Must</strong> set headlines in capitals, and everything else in sentence case.</li>
+<li><strong>Must</strong> put the logo on the first and last slide, and on every single image that stands alone.</li>
+<li><strong>Must</strong> write the web address as text. A drawn button can’t be pressed.</li>
+<li><strong>Must</strong> keep the ground flat. Snow, sparkles, glows, corner light and outlined ghost numbers all stay out.</li>
+<li><strong>Must</strong> set text over a photo only on the ink layer, and never over a face.</li>
+<li><strong>Must</strong> keep 40px between the headline and the top of a sensei’s head.</li>
+<li><strong>Must not</strong> put a small label above the headline, or a page number, a swipe arrow or a box around text.</li>
+<li><strong>Should</strong> let one image in a set be nearly empty. It gives the others room.</li>
+</ul>
+<h2>Values</h2>
+<pre><code class="language-css">@import url(&quot;https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600&amp;family=Barlow:wght@400;500;600;700&amp;display=swap&quot;);
+:root {
+  --ink: #08080f;
+  --ink-raised: #12121c;
+  --nav: #282828;
+  --hairline: rgba(255, 255, 255, 0.13);
+  --outline: rgba(255, 255, 255, 0.5);
+  --white: #ffffff;
+  --muted: #b9bdc9;
+  --orange: #f7941f;
+  --orange-hover: #ffa63f;
+  --on-orange: #0b0b12;
+  --blue: #1875ee;
+  --blue-end: #4690f1;
+  --navy: #071226;
+  --navy-mid: #0f2f63;
+  --notice: #1976d2;
+  --link: #90caf9;
+  --workshop: #27865a;
+  --review: #2d79be;
+  --live: #dc3632;
+  --new: #66bb6a;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-30: 120px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 22px;
+  --page-max: 1200px;
+  --text-max: 704px;
+  --touch: 44px;
+  --font-display: Anton, &quot;Arial Narrow&quot;, Impact, sans-serif;
+  --font-condensed: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif;
+  --font-body: Barlow, &quot;Segoe UI&quot;, Arial, sans-serif;
+}
+</code></pre>
+<h2>Stylesheet</h2>
+<p>Use it as it is. Wrap a page in <code>&lt;div class=&quot;dojo&quot;&gt;</code>. Each graphic is its own <code>&lt;section class=&quot;dojo-g&quot;&gt;</code>.</p>
+<pre><code class="language-css">/* ChessDojo components. Every value comes from “Values” above. Layout answers to the width of .dojo, so a component works at any size. */
+
+.dojo {
+  container: dojo / inline-size;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+:where(.dojo) * { box-sizing: border-box; }
+:where(.dojo) *::before, :where(.dojo) *::after { box-sizing: border-box; }
+:where(.dojo) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+:where(.dojo) :where(ul, ol) { list-style: none; }
+:where(.dojo) :where(img) { display: block; max-width: 100%; }
+:where(.dojo) :where(a) { color: var(--link); text-underline-offset: 3px; }
+.dojo :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.dojo ::selection { background: var(--orange); color: var(--on-orange); }
+.dojo-icon { width: 20px; height: 20px; flex: none; fill: currentColor; display: block; }
+
+/* Type */
+.dojo-display { font: 400 72px/1.08 var(--font-display); text-wrap: balance; }
+.dojo-display em { font-style: normal; color: var(--orange); }
+.dojo-heading { font: 500 60px/1.05 var(--font-condensed); text-wrap: balance; }
+.dojo-subheading { font: 500 44px/1.12 var(--font-condensed); text-wrap: balance; }
+.dojo-title-lg { font: 600 32px/1.15 var(--font-condensed); }
+.dojo-title { font: 600 22px/1.2 var(--font-condensed); }
+.dojo-lead { font-size: 21px; color: var(--muted); max-width: var(--text-max); }
+.dojo-body { color: var(--muted); }
+.dojo-small { font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+/* Page layout */
+.dojo-section { max-width: var(--page-max); margin: 0 auto; padding: var(--space-30) var(--space-6); }
+.dojo-section--joined { padding-top: 0; }
+.dojo-section__head { max-width: var(--text-max); margin-bottom: var(--space-16); }
+.dojo-section__head &gt; * + * { margin-top: var(--space-4); }
+.dojo-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-16); align-items: center; }
+.dojo-split--right { grid-template-columns: 1fr 1.15fr; }
+.dojo-split--even { grid-template-columns: 1fr 1fr; align-items: start; }
+.dojo-cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.dojo-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+
+/* Logo */
+.dojo-logo { display: inline-flex; align-items: center; gap: 14px; font: 600 32px/1 var(--font-condensed); letter-spacing: 0.02em; color: var(--white); text-decoration: none; }
+.dojo-logo svg { width: 50px; height: auto; fill: currentColor; }
+
+/* Buttons */
+.dojo-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--touch); padding: 8px 14px; border: 1px solid transparent; border-radius: var(--radius-sm); background: none; color: var(--white); font: 600 18px/1.3 var(--font-condensed); letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out; }
+.dojo-btn--main { min-height: 52px; padding: 12px 32px; background: var(--orange); color: var(--on-orange); }
+.dojo-btn--line { border-color: var(--outline); }
+.dojo-btn--large { min-height: 52px; padding: 12px 22px; }
+.dojo-btn--text { color: var(--muted); padding: 8px; }
+.dojo-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (hover: hover) {
+  .dojo-btn--main:hover:not(:disabled) { background: var(--orange-hover); }
+  .dojo-btn--line:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
+  .dojo-btn--text:hover { color: var(--white); }
+}
+.dojo-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Tags */
+.dojo-tag { display: inline-flex; align-items: center; gap: 6px; padding: 1px 12px; border: 1px solid var(--outline); border-radius: var(--radius-pill); font-size: 15px; line-height: 1.45; color: var(--white); }
+.dojo-tag .dojo-icon { width: 16px; height: 16px; }
+.dojo-tag--live, .dojo-tag--new, .dojo-tag--workshop, .dojo-tag--review { border-color: transparent; font-weight: 600; }
+.dojo-tag--workshop { background: var(--workshop); }
+.dojo-tag--review { background: var(--review); }
+.dojo-tag--live { background: var(--live); }
+.dojo-tag--new { background: var(--new); color: var(--on-orange); }
+.dojo-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Top bar and announcement */
+.dojo-topbar { display: flex; align-items: center; gap: var(--space-6); min-height: 75px; padding: 0 var(--space-6); background: var(--nav); }
+.dojo-topbar nav { display: flex; align-items: center; gap: var(--space-6); margin-left: auto; }
+.dojo-topbar nav a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch); font: 600 15px/1 var(--font-body); letter-spacing: 0.01em; text-transform: uppercase; text-decoration: none; color: var(--white); white-space: nowrap; }
+.dojo-topbar nav a.is-account { color: var(--orange); }
+.dojo-topbar__menu { display: none; margin-left: auto; width: var(--touch); height: var(--touch); padding: 0; border: 0; background: none; color: var(--white); place-items: center; cursor: pointer; }
+.dojo-topbar__menu .dojo-icon { width: 28px; height: 28px; }
+@media (hover: hover) { .dojo-topbar nav a:hover { color: var(--orange); } }
+
+.dojo-notice { display: flex; align-items: center; justify-content: center; gap: var(--space-4); position: relative; padding: 6px 56px; background: var(--notice); color: var(--white); font-size: 15px; line-height: 1.45; font-weight: 500; }
+.dojo-notice b { font-weight: 700; }
+.dojo-notice .dojo-btn { min-height: 30px; padding: 3px 12px; background: var(--ink); font-size: 16px; white-space: nowrap; }
+.dojo-notice__close { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; color: var(--white); cursor: pointer; }
+.dojo-notice :focus-visible { outline-color: var(--white); }
+
+/* Cards: only for something you can join, open or buy */
+.dojo-card { display: flex; flex-direction: column; overflow: hidden; background: var(--ink-raised); border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
+.dojo-card__body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: var(--space-6); }
+.dojo-card__body &gt; .dojo-small { margin-top: var(--space-1); }
+.dojo-card__body &gt; .dojo-actions { margin-top: var(--space-4); }
+a.dojo-card { color: var(--white); text-decoration: none; transition: border-color 200ms ease-out; }
+@media (hover: hover) { a.dojo-card:hover { border-color: var(--outline); } }
+.dojo-course__cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.dojo-course__facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 14px; }
+.dojo-course__facts li { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.dojo-course__text { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.dojo-course__count { margin-top: auto; padding-top: 18px; font-size: 16px; font-weight: 500; color: var(--link); }
+
+/* Cover: 16:9, sized by its own width, so type and portrait scale together */
+.dojo-cover { container-type: inline-size; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); color: var(--white); text-align: left; }
+.dojo-cover--blue { background: linear-gradient(90deg, var(--blue), var(--blue-end)); }
+.dojo-cover--board { background: linear-gradient(115deg, var(--navy), var(--navy-mid) 58%, var(--blue)); }
+.dojo-cover--board::before { content: &quot;&quot;; position: absolute; inset: 0; opacity: 0.07; background: repeating-conic-gradient(var(--white) 0 25%, transparent 0 50%) 0 0 / 12.5cqw 12.5cqw; }
+.dojo-cover__mark { position: absolute; left: 6cqw; top: 6cqw; width: 8cqw; height: auto; fill: currentColor; }
+.dojo-cover__text { position: absolute; left: 6cqw; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; width: 46cqw; }
+.dojo-cover__mark ~ .dojo-cover__text { justify-content: flex-end; bottom: 6cqw; }
+.dojo-cover__title { display: block; font: 400 8.8cqw/1.12 var(--font-display); }
+.dojo-cover__title em { font-style: normal; color: var(--orange); }
+.dojo-cover__line { display: block; margin-top: 1.6cqw; font: 600 4.4cqw/1.15 var(--font-condensed); }
+.dojo-cover__sensei { position: absolute; right: -1.5cqw; bottom: -2.3cqw; width: 50cqw; max-width: none; height: auto; }
+
+/* Video poster */
+.dojo-video { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-lg); background: var(--ink); color: var(--white); font: inherit; text-align: left; cursor: pointer; }
+.dojo-video .dojo-cover__mark ~ .dojo-cover__text { justify-content: flex-start; top: 15.5cqw; bottom: auto; }
+.dojo-video__play { position: absolute; left: 6cqw; bottom: 5cqw; display: grid; place-items: center; width: clamp(44px, 14cqw, 104px); aspect-ratio: 1; border-radius: 50%; background: var(--orange); color: var(--on-orange); transition: transform 200ms ease-out; }
+.dojo-video__play .dojo-icon { width: 62%; height: 62%; }
+.dojo-video__box { container-type: inline-size; position: absolute; inset: 0; }
+@media (hover: hover) { .dojo-video:hover .dojo-video__play { transform: scale(1.05); } }
+.dojo-video + figcaption { margin-top: var(--space-3); }
+
+/* Rows on ink: facts, questions, steps, prices */
+.dojo-rows &gt; li, .dojo-rows &gt; div { padding: var(--space-5) 0; border-top: 1px solid var(--hairline); }
+.dojo-rows--closed &gt; :last-child { border-bottom: 1px solid var(--hairline); }
+.dojo-rows .dojo-body { margin-top: var(--space-1); }
+.dojo-faq h3 { color: var(--orange); }
+.dojo-steps &gt; li { display: grid; grid-template-columns: 52px 1fr; gap: var(--space-2) var(--space-6); padding: var(--space-12) 0; }
+.dojo-steps__n { font: 400 40px/1 var(--font-display); color: var(--orange); }
+.dojo-steps .dojo-body { margin-top: var(--space-2); }
+.dojo-prices &gt; li { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-8); align-items: center; padding: var(--space-8) 0; }
+.dojo-prices__amount { font: 400 60px/1 var(--font-display); color: var(--orange); white-space: nowrap; }
+.dojo-prices__amount small { margin-left: 8px; font: 500 22px/1 var(--font-condensed); color: var(--white); }
+
+/* Numbers */
+.dojo-stats { display: flex; flex-wrap: wrap; gap: var(--space-6) 72px; }
+.dojo-stats &gt; div { display: flex; flex-direction: column-reverse; }
+.dojo-stats dd { font: 400 72px/1.1 var(--font-display); color: var(--orange); }
+.dojo-stats dt { font-size: 15px; line-height: 1.4; letter-spacing: 0.03em; text-transform: uppercase; color: var(--white); }
+
+/* Team picker: real radio buttons, so the arrow keys work */
+.dojo-picker legend { padding: 0; margin-bottom: var(--space-3); font: 600 22px/1.2 var(--font-condensed); }
+.dojo-picker__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.dojo-picker label { position: relative; display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 18px; border: 1px solid var(--hairline); border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 200ms ease-out, border-color 200ms ease-out; }
+.dojo-picker input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.dojo-picker label:has(:checked) { background: var(--orange); border-color: var(--orange); color: var(--on-orange); }
+.dojo-picker label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (hover: hover) { .dojo-picker label:hover:not(:has(:checked)) { border-color: var(--outline); } }
+
+/* Week calendar */
+.dojo-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
+.dojo-week &gt; li + li { border-left: 1px solid var(--hairline); }
+.dojo-week__day { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 7px 0; background: var(--ink-raised); border-bottom: 1px solid var(--hairline); font: 400 16px/30px var(--font-body); color: var(--muted); }
+.dojo-week__day b { min-width: 30px; font-weight: 500; text-align: center; color: var(--white); }
+.dojo-week .is-today .dojo-week__day { color: var(--link); }
+.dojo-week .is-today .dojo-week__day b { border-radius: 50%; background: var(--link); color: var(--on-orange); }
+.dojo-week__items { display: grid; gap: 6px; padding: 6px; }
+.dojo-session { display: block; width: 100%; padding: 3px; overflow: hidden; border: 2px solid transparent; border-radius: var(--radius-md); background: var(--workshop); color: var(--white); font: inherit; text-align: left; cursor: pointer; }
+.dojo-session--review { background: var(--review); }
+.dojo-session[aria-pressed=&quot;true&quot;] { border-color: var(--orange); }
+.dojo-session img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px 4px 0 0; }
+.dojo-session__text { display: block; padding: 6px 6px 7px; }
+.dojo-session__text b { display: block; min-height: 36px; font-size: 15px; line-height: 18px; font-weight: 600; }
+.dojo-session__text span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.3; }
+
+/* One class in full, under the calendar */
+.dojo-detail { display: grid; grid-template-columns: 240px 1fr; gap: var(--space-6); align-items: center; padding: var(--space-3); background: var(--ink-raised); border: 1px solid var(--workshop); border-radius: var(--radius-lg); }
+.dojo-detail--review { border-color: var(--review); }
+.dojo-detail &gt; img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); }
+.dojo-detail__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-3); font-size: 15px; line-height: 1.45; color: var(--muted); }
+.dojo-detail h3 { margin: 6px 0 4px; }
+
+/* Sensei row */
+.dojo-sensei { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-16); align-items: center; }
+.dojo-sensei img { width: 100%; max-width: 400px; justify-self: center; }
+.dojo-sensei .dojo-body { margin-top: var(--space-4); }
+
+/* Closing: a real photo under ink */
+.dojo-photo { position: relative; isolation: isolate; overflow: hidden; }
+.dojo-photo &gt; img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.dojo-photo::before { content: &quot;&quot;; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 8, 15, 0.72), rgba(8, 8, 15, 0.9)); }
+
+@container dojo (max-width: 1240px) {
+  .dojo-topbar nav { display: none; }
+  .dojo-topbar__menu { display: grid; }
+}
+
+/* Phones and narrow columns */
+@container dojo (max-width: 900px) {
+  .dojo-display { font-size: 40px; line-height: 1.12; }
+  .dojo-heading { font-size: 40px; line-height: 1.08; }
+  .dojo-subheading { font-size: 34px; }
+  .dojo-title-lg { font-size: 28px; }
+  .dojo-lead { font-size: 18px; }
+  .dojo-section { padding: var(--space-18) var(--space-4); }
+  .dojo-section--joined { padding-top: 0; }
+  .dojo-section__head { margin-bottom: var(--space-8); }
+  .dojo-split, .dojo-split--right, .dojo-split--even, .dojo-detail, .dojo-cols-2, .dojo-cols-3, .dojo-sensei { grid-template-columns: minmax(0, 1fr); }
+  .dojo-split, .dojo-sensei { gap: var(--space-8); }
+  .dojo-split &gt; img:first-child { order: 2; }
+  .dojo-sensei img { max-width: 272px; justify-self: start; }
+  .dojo-topbar { min-height: 60px; padding: 0 var(--space-4); }
+  .dojo-topbar .dojo-logo { font-size: 26px; gap: 10px; }
+  .dojo-topbar .dojo-logo svg { width: 42px; }
+  .dojo-notice { flex-wrap: wrap; justify-content: flex-start; gap: 8px var(--space-4); padding: 10px 56px 10px var(--space-4); }
+  .dojo-notice .dojo-btn { min-height: var(--touch); }
+  .dojo-notice__close { top: 4px; transform: none; width: 44px; height: 44px; }
+  .dojo-steps &gt; li { grid-template-columns: 36px 1fr; padding: var(--space-8) 0; }
+  .dojo-stats { gap: var(--space-4) var(--space-8); }
+  .dojo-stats dd { font-size: 44px; }
+  .dojo-prices &gt; li { grid-template-columns: 1fr; gap: var(--space-3); }
+  .dojo-week { display: block; border: 0; border-radius: 0; }
+  .dojo-week &gt; li + li { border-left: 0; }
+  .dojo-week &gt; li:not(:has(.dojo-session)) { display: none; }
+  .dojo-week__day { justify-content: flex-start; padding: var(--space-4) 0 var(--space-1); background: none; border: 0; font-size: 18px; }
+  .dojo-week__items { padding: 0; gap: var(--space-2); }
+  .dojo-session { display: grid; grid-template-columns: 112px 1fr; align-items: center; }
+  .dojo-session img { border-radius: 4px; }
+  .dojo-session__text { padding: 0 12px; }
+  .dojo-session__text b { min-height: 0; font-size: 16px; line-height: 20px; }
+}
+
+/* Graphics: carousels, stories and banners. Fixed pixels, because they are exported as images. */
+.dojo-g { box-sizing: border-box; position: relative; isolation: isolate; display: flex; flex-direction: column; flex: none; width: 1080px; height: 1350px; padding: 72px; overflow: hidden; background: var(--ink); color: var(--white); font-family: var(--font-body); font-variant-numeric: tabular-nums; text-align: left; }
+:where(.dojo-g) * { box-sizing: border-box; }
+:where(.dojo-g) *::before { box-sizing: border-box; }
+:where(.dojo-g) :where(h1, h2, h3, p, ul, li, dl, dd) { margin: 0; padding: 0; list-style: none; }
+.dojo-g--story { height: 1920px; padding: 250px 72px 340px; }
+.dojo-g--link { width: 1200px; height: 630px; padding: 64px; }
+.dojo-g--email { width: 1200px; height: 400px; padding: 56px 64px; }
+.dojo-g--channel { width: 2560px; height: 1440px; padding: 508px 507px; }
+.dojo-g--blue { background: linear-gradient(90deg, var(--blue), var(--blue-end)); }
+.dojo-g--photo &gt; img:first-child { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.dojo-g--photo::before { content: &quot;&quot;; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 8, 15, 0.62), rgba(8, 8, 15, 0.9)); }
+.dojo-g__logo { display: flex; align-items: center; gap: 20px; font: 600 54px/1 var(--font-condensed); letter-spacing: 0.02em; }
+.dojo-g__logo svg, .dojo-g__mark { width: 88px; height: auto; fill: currentColor; flex: none; }
+.dojo-g--email .dojo-g__logo { gap: 14px; font-size: 40px; }
+.dojo-g--email .dojo-g__logo svg { width: 64px; }
+.dojo-g__headline { font: 400 148px/1.05 var(--font-display); text-transform: uppercase; text-wrap: balance; }
+.dojo-g__heading { font: 400 104px/1.08 var(--font-display); text-transform: uppercase; text-wrap: balance; }
+.dojo-g :is(.dojo-g__headline, .dojo-g__heading) em { font-style: normal; color: var(--orange); }
+.dojo-g__number { font: 400 400px/0.95 var(--font-display); }
+.dojo-g__title { font: 600 56px/1.12 var(--font-condensed); }
+.dojo-g__body { font-size: 42px; line-height: 1.4; font-weight: 500; }
+.dojo-g__note { font-size: 34px; line-height: 1.35; font-weight: 500; color: var(--muted); }
+.dojo-g__url { font: 400 72px/1.1 var(--font-display); color: var(--orange); }
+.dojo-g__sensei { position: absolute; z-index: -1; height: auto; }
+.dojo-g__rows { display: flex; flex-direction: column; flex: 1; }
+.dojo-g__rows &gt; li { display: flex; flex-direction: column; justify-content: center; flex: 1; border-top: 2px solid var(--hairline); }
+.dojo-g__rows &gt; li &gt; * + * { margin-top: 8px; }
+.dojo-g__rows--days &gt; li { display: grid; grid-template-columns: 150px 1fr; align-items: center; align-content: center; column-gap: 24px; }
+.dojo-g__rows--days &gt; li &gt; :first-child { grid-row: span 2; color: var(--orange); font: 400 64px/1 var(--font-display); }
+.dojo-g__rows--days &gt; li &gt; * + * { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dojo *, .dojo-g * { transition: none !important; }
+}
+</code></pre>
+<h2>Parts</h2>
+<p>Copy the markup and change the words. Where it says <code>&lt;!-- icon: name --&gt;</code>, put in the shape from “Icons”. Where it says <code>&lt;!-- kimono paths --&gt;</code>, put in the two paths from the Logo part.</p>
+<h3>Logo</h3>
+<p>The kimono mark with the name ChessDojo beside it. On a page it appears once, in the top bar. In a set of images it is on the first and the last.</p>
+<ul>
+<li><strong>Must</strong> use the kimono paths exactly as they are. They are in the markup below and in <code>images/Logos/</code>.</li>
+<li><strong>Must</strong> pick the ink by the ground: white on <code>ink</code>, <code>nav</code>, <code>blue</code> and photos. Black on white paper or on <code>orange</code>.</li>
+<li><strong>Must</strong> keep clear space around it as wide as the chessboard on its chest, twice.</li>
+<li><strong>Must not</strong> go under 24px tall, tilt it, outline it, fill it with a gradient, or repeat it as a pattern.</li>
+<li><strong>Should</strong> use the app icon, the black mark on an orange square, for avatars.</li>
+</ul>
+<pre><code class="language-html">&lt;a class=&quot;dojo-logo&quot; href=&quot;https://www.chessdojo.club&quot;&gt;&lt;svg viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m339.83,167.44l-64.34-51.44c-2.31-1.87-5.43-2.05-8.01-.62-2.58,1.42-3.92,4.36-3.47,7.21l10.77,70.12h-122.8l46.63-71.72,66.74-102.6,103.67,90.68-29.19,58.38Zm-245.61,132.06l14.24-92.55h70.39l-27.59,38.62,11.57,8.28,29.81-41.74,29.81,41.74,11.57-8.28-27.59-38.62h70.39l14.24,92.55H94.22Zm-48.59-132.06l-29.19-58.38L120.03,18.39l64.25,98.69-49.21,75.64h-24.38l10.77-70.12c.44-2.94-.98-5.78-3.47-7.21-2.58-1.42-5.7-1.25-8.01.62l-64.34,51.44ZM250.75,14.74l-58.02,89.34L134.71,14.74h116.04Zm131.79,87.21L268.64,2.28c-1.33-1.16-2.94-1.78-4.72-1.78H121.54c-1.69,0-3.38.62-4.72,1.78L2.92,101.95c-2.4,2.14-3.11,5.61-1.69,8.54l35.6,71.19c.98,1.96,2.76,3.29,4.81,3.74,2.05.44,4.27-.09,5.96-1.42l56.95-45.56-25.72,167.03c-.27,2.05.27,4.09,1.6,5.7,1.33,1.6,3.29,2.49,5.43,2.49h213.57c2.05,0,4-.89,5.43-2.49,1.33-1.6,1.96-3.65,1.6-5.7l-25.63-166.94,56.95,45.56c1.69,1.33,3.92,1.87,5.96,1.42,2.14-.44,3.92-1.87,4.81-3.74l35.6-71.19c1.51-2.94.8-6.5-1.6-8.63Z&quot;/&gt;&lt;path d=&quot;m213.43,154.3v-22.22h22.22v-22.22h22.22v22.22h-22.22v22.22h-22.22Zm47.22,1.39v-47.22c0-.37-.15-.72-.41-.98-.26-.26-.61-.41-.98-.41h-47.22c-.37,0-.72.15-.98.41-.26.26-.41.61-.41.98v47.22c0,.37.15.72.41.98.26.26.61.41.98.41h47.22c.37,0,.72-.15.98-.41.26-.26.41-.61.41-.98Z&quot;/&gt;&lt;/svg&gt;ChessDojo&lt;/a&gt;
+</code></pre>
+<h3>TopBar</h3>
+<p>The bar at the top of every page: logo, up to six links, then the account links in orange. Under 1240px the links fold into a menu button.</p>
+<ul>
+<li><strong>Must</strong> keep one icon per link, all from <code>images/Icons</code>, 20px.</li>
+<li><strong>Must</strong> use the LIVE tag only while something is live, and the NEW tag for one month at most.</li>
+<li><strong>Must</strong> stop at two tags on the bar.</li>
+<li>Keys: Tab moves through the links, Enter opens one. The menu button opens with Enter or Space and closes with Escape, and focus goes back to it.</li>
+</ul>
+<pre><code class="language-html">&lt;header class=&quot;dojo-topbar&quot;&gt;
+  &lt;a class=&quot;dojo-logo&quot; href=&quot;/&quot;&gt;&lt;svg viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;ChessDojo&lt;/a&gt;
+  &lt;nav aria-label=&quot;Main&quot;&gt;
+    &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: trophy --&gt;&lt;/svg&gt;2026 WCC&lt;span class=&quot;dojo-tag dojo-tag--live&quot;&gt;LIVE&lt;/span&gt;&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: workshop --&gt;&lt;/svg&gt;Live classes&lt;span class=&quot;dojo-tag dojo-tag--new&quot;&gt;NEW&lt;/span&gt;&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: pricing --&gt;&lt;/svg&gt;Pricing&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: trophy --&gt;&lt;/svg&gt;Tournaments&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: blog --&gt;&lt;/svg&gt;Blog&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: shop --&gt;&lt;/svg&gt;Shop&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: chevron-down --&gt;&lt;/svg&gt;&lt;/a&gt;
+    &lt;a class=&quot;is-account&quot; href=&quot;#&quot;&gt;Sign in&lt;/a&gt;
+    &lt;a class=&quot;is-account&quot; href=&quot;#&quot;&gt;Sign up&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;button class=&quot;dojo-topbar__menu&quot; type=&quot;button&quot; aria-label=&quot;Menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: menu --&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/header&gt;
+</code></pre>
+<h3>Announcement</h3>
+<p>One line of news under the top bar: what it is in bold, then the terms, then one button.</p>
+<ul>
+<li><strong>Must</strong> carry a date or a deadline that is true, and come down when it passes.</li>
+<li><strong>Must</strong> fit on one line at 1440px. That is about 28 words with the button. On a phone, use a shorter line.</li>
+<li><strong>Must not</strong> stack two of them, or use a countdown clock.</li>
+<li>Keys: Tab reaches the button, then the close button. Closing it hides it until the next day.</li>
+</ul>
+<pre><code class="language-html">&lt;aside class=&quot;dojo-notice&quot; aria-label=&quot;Announcement&quot;&gt;
+  &lt;span&gt;&lt;b&gt;Train free in January.&lt;/b&gt; Finish the Starter Plan and get a premium Dojo plan free for February, Workshops and Sensei Review included. Join by January 7.&lt;/span&gt;
+  &lt;a class=&quot;dojo-btn&quot; href=&quot;#&quot;&gt;See the offer&lt;/a&gt;
+  &lt;button class=&quot;dojo-notice__close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: close --&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/aside&gt;
+</code></pre>
+<h3>Button</h3>
+<p>Three kinds: main in orange, line with a border, and text. The label says what happens next, starting with a verb.</p>
+<ul>
+<li><strong>Must</strong> use one main button per screen height. Everything else is a line or a text button.</li>
+<li><strong>Must</strong> type labels in sentence case, 2 to 4 words: Add to Google Calendar, Watch a free class. CSS sets the capitals.</li>
+<li><strong>Must not</strong> put an arrow after a label, use blue for a button, or round one into a pill.</li>
+<li><strong>Must not</strong> draw a button inside an image. Nobody can press it. Set the web address instead.</li>
+<li>An icon goes before the label, and only when it names the thing: a calendar, a download.</li>
+<li>Keys: Tab moves to it, Enter or Space presses it. A disabled button takes no focus.</li>
+</ul>
+<pre><code class="language-html">&lt;div class=&quot;dojo-actions&quot;&gt;
+  &lt;a class=&quot;dojo-btn dojo-btn--main&quot; href=&quot;#&quot;&gt;Choose a plan&lt;/a&gt;
+  &lt;a class=&quot;dojo-btn dojo-btn--line dojo-btn--large&quot; href=&quot;#&quot;&gt;Watch a free class&lt;/a&gt;
+  &lt;a class=&quot;dojo-btn dojo-btn--line&quot; href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: calendar --&gt;&lt;/svg&gt;Add to Google Calendar&lt;/a&gt;
+  &lt;a class=&quot;dojo-btn dojo-btn--text&quot; href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: download --&gt;&lt;/svg&gt;Other calendars&lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+<h3>Tag</h3>
+<p>A small outlined pill that sorts a course by topic. Four are filled: LIVE, NEW, Workshop and Review.</p>
+<ul>
+<li><strong>Must</strong> name a topic or a state a member can filter by: Tactics, Endgame, Workshop.</li>
+<li><strong>Must not</strong> sit above a heading as decoration, or hold a slogan.</li>
+<li><strong>Should</strong> stop at three per card.</li>
+</ul>
+<pre><code class="language-html">&lt;div class=&quot;dojo-tags&quot;&gt;
+  &lt;span class=&quot;dojo-tag&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: workshop --&gt;&lt;/svg&gt;Workshop&lt;/span&gt;
+  &lt;span class=&quot;dojo-tag&quot;&gt;Visualization&lt;/span&gt;
+  &lt;span class=&quot;dojo-tag&quot;&gt;Tactics&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<h3>TeamPicker</h3>
+<p>A row of pills where a member picks one option, and the content below follows. Pills are for this and for tags, never for buttons.</p>
+<ul>
+<li><strong>Must</strong> be real radio buttons with a legend that says what to pick.</li>
+<li><strong>Must</strong> show the rating range next to a team name, lowest first.</li>
+<li><strong>Must not</strong> be used for links or for filters where several can be on.</li>
+<li>Keys: Tab enters the group, the arrow keys move the choice, Tab leaves.</li>
+</ul>
+<pre><code class="language-html">&lt;fieldset class=&quot;dojo-picker&quot;&gt;
+  &lt;legend&gt;Find your week: pick your review team&lt;/legend&gt;
+  &lt;div class=&quot;dojo-picker__row&quot;&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;team&quot;&gt;Workshops only&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;team&quot;&gt;Team Morphy, 0-800&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;team&quot; checked&gt;Team Steinitz, 800-1300&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;team&quot;&gt;Team Anderssen, 800-1300&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;team&quot;&gt;Team Lasker, 1300-1600&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;team&quot;&gt;Team Capablanca, 1600-2000&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;team&quot;&gt;Team Alekhine, 2000+&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;
+</code></pre>
+<h3>SectionHead</h3>
+<p>How a section opens: a white heading, then one or two sentences in muted. Left aligned.</p>
+<ul>
+<li><strong>Must</strong> say something only the Dojo could say. Test it: put another chess site&#39;s name on it. If it still fits, rewrite it.</li>
+<li><strong>Must</strong> use sentence case with no full stop, unless it is two sentences.</li>
+<li><strong>Must not</strong> put a small label above the heading, color a word of it, or center it. The questions section may be centered.</li>
+<li><strong>Should</strong> stay within two lines at 1440px.</li>
+</ul>
+<pre><code class="language-html">&lt;div class=&quot;dojo-section__head&quot; style=&quot;margin-bottom:0&quot;&gt;
+  &lt;h2 class=&quot;dojo-heading&quot;&gt;Week one: meet a GM, live&lt;/h2&gt;
+  &lt;p class=&quot;dojo-lead&quot;&gt;Two orientation seminars with GM Jesse Kraai. Say out loud what you want from your chess this year. Both are recorded, and you only need one.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<h3>FactRows</h3>
+<p>Short facts in a list, split by thin lines. This is what the Dojo uses where other sites use a grid of icon cards.</p>
+<ul>
+<li><strong>Must</strong> be three to five rows, each a title and one sentence.</li>
+<li><strong>Must</strong> sit straight on <code>ink</code>, with no card, icon or number.</li>
+<li><strong>Should</strong> stand beside something to look at: a video, a photo or the product. With nothing to show, put the heading in the left column and the rows in the right, with <code>dojo-split dojo-split--even</code>.</li>
+</ul>
+<pre><code class="language-html">&lt;h2 class=&quot;dojo-subheading&quot; style=&quot;margin-bottom:24px&quot;&gt;How a class works&lt;/h2&gt;
+&lt;ul class=&quot;dojo-rows&quot;&gt;
+  &lt;li&gt;&lt;h3 class=&quot;dojo-title&quot;&gt;Join from your browser&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;Classes run on Google Meet. Pick one from the calendar and click in.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;h3 class=&quot;dojo-title&quot;&gt;Do the homework&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;You get positions to work on before class, so you arrive with your own answers.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;h3 class=&quot;dojo-title&quot;&gt;Can’t make it? Watch the recording&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;Every class is recorded, so a busy week doesn’t cost you the lesson.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;h3 class=&quot;dojo-title&quot;&gt;Keep talking after class&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;Each workshop has its own private Discord channel.&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<h3>Questions</h3>
+<p>Questions in orange with the answers open below them. Members scan the orange and read the one they need.</p>
+<ul>
+<li><strong>Must</strong> answer in the first sentence. Prices and times go in it.</li>
+<li><strong>Must</strong> write the question the way a member would ask it.</li>
+<li><strong>Should</strong> leave the answers open up to eight questions. Past that, use <code>&lt;details&gt;</code>, closed.</li>
+</ul>
+<pre><code class="language-html">&lt;h2 class=&quot;dojo-heading&quot; style=&quot;margin-bottom:48px;text-align:center&quot;&gt;Questions about live classes&lt;/h2&gt;
+&lt;div class=&quot;dojo-rows dojo-faq&quot;&gt;
+  &lt;div&gt;&lt;h3 class=&quot;dojo-title&quot;&gt;Where can I view the class calendar?&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;On the &lt;a href=&quot;#&quot;&gt;class calendar&lt;/a&gt;, in your own time zone.&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3 class=&quot;dojo-title&quot;&gt;Are these the only classes being offered?&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;No. We add classes and time slots as more students join, and the workshop topics rotate monthly.&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3 class=&quot;dojo-title&quot;&gt;How much do the classes cost?&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;Workshops are $75 a month. Sensei Review is $200 a month and includes the workshops. Both come with the full training plan.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h3>Steps</h3>
+<p>Numbered steps beside one picture of the product. The number is there because the order matters.</p>
+<ul>
+<li><strong>Must</strong> be a real sequence. If the rows can swap places, use FactRows.</li>
+<li><strong>Must</strong> set the number in Anton, orange, with nothing around it.</li>
+<li><strong>Should</strong> be two to four steps, and show the real product, not a drawing of one.</li>
+</ul>
+<pre><code class="language-html">&lt;div class=&quot;dojo-split dojo-split--even&quot;&gt;
+  &lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/product/training-plan-phone.webp&quot; alt=&quot;The training plan on a phone, with today’s tasks and a heatmap of hours worked&quot;&gt;
+  &lt;div&gt;
+    &lt;h2 class=&quot;dojo-heading&quot; style=&quot;margin-bottom:40px&quot;&gt;We built the plan. You just have to follow it.&lt;/h2&gt;
+    &lt;ol class=&quot;dojo-rows dojo-steps&quot;&gt;
+      &lt;li&gt;&lt;span class=&quot;dojo-steps__n&quot; aria-hidden=&quot;true&quot;&gt;1&lt;/span&gt;&lt;div&gt;&lt;h3 class=&quot;dojo-title-lg&quot;&gt;Get the plan for your rating&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;The program runs from 0 to 2400+. The most important task is playing long games and analyzing them.&lt;/p&gt;&lt;/div&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;dojo-steps__n&quot; aria-hidden=&quot;true&quot;&gt;2&lt;/span&gt;&lt;div&gt;&lt;h3 class=&quot;dojo-title-lg&quot;&gt;Know what to do today&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;Daily and weekly tasks tell you what to work on. You track hours, games and milestones.&lt;/p&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h3>Prices</h3>
+<p>Plans as rows, with the price in Anton. Two or three plans read faster in a list than in a row of matching boxes.</p>
+<ul>
+<li><strong>Must</strong> take every price from chessdojo.club on the day you publish.</li>
+<li><strong>Must</strong> say what each plan adds to the one above it. A single plan says what it includes.</li>
+<li><strong>Must not</strong> invent a crossed-out price, a “most popular” badge or a yearly saving.</li>
+<li><strong>Should</strong> give one plan the main button and the others a line button.</li>
+</ul>
+<pre><code class="language-html">&lt;ul class=&quot;dojo-rows dojo-rows--closed dojo-prices&quot;&gt;
+  &lt;li&gt;&lt;div&gt;&lt;h3 class=&quot;dojo-title-lg&quot;&gt;Workshops&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;Every live workshop and its recordings, on topics that rotate monthly.&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;dojo-prices__amount&quot;&gt;$75&lt;small&gt;a month&lt;/small&gt;&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;div&gt;&lt;h3 class=&quot;dojo-title-lg&quot;&gt;Sensei Review&lt;/h3&gt;&lt;p class=&quot;dojo-body&quot;&gt;A small team at your rating. Each week the sensei goes deep on one player’s games. Workshops included.&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;dojo-prices__amount&quot;&gt;$200&lt;small&gt;a month&lt;/small&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<h3>Stats</h3>
+<p>One to three big orange numbers with a plain label under each.</p>
+<ul>
+<li><strong>Must</strong> be true today, from Stripe, YouTube or the app’s own data. Note the source and the date in your hand-off.</li>
+<li><strong>Must</strong> round down and add a plus sign: 590+, 500+. An exact count has none: 16.</li>
+<li><strong>Must not</strong> fill a gap in a page. If the number isn’t surprising, leave it out.</li>
+</ul>
+<pre><code class="language-html">&lt;dl class=&quot;dojo-stats&quot;&gt;
+  &lt;div&gt;&lt;dt&gt;classes on demand&lt;/dt&gt;&lt;dd&gt;590+&lt;/dd&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;dt&gt;hours to watch&lt;/dt&gt;&lt;dd&gt;500+&lt;/dd&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;dt&gt;courses&lt;/dt&gt;&lt;dd&gt;16&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;
+</code></pre>
+<h3>Sensei</h3>
+<p>A teacher, shown big. The portrait is cut out over an orange disc, and the head breaks out of the top of it. That is the Dojo’s signature picture.</p>
+<ul>
+<li><strong>Must</strong> write the title and full name: GM Jesse Kraai, IM Kostya Kavutskiy.</li>
+<li><strong>Must</strong> use the cut-outs in <code>images/Portraits</code>. New ones need a real photo, cut out, on a flat orange disc.</li>
+<li><strong>Must not</strong> generate a face, retouch one, or lay text over one.</li>
+<li><strong>Should</strong> alternate the side of the portrait when several follow each other.</li>
+<li>The name is an <code>h2</code> when it opens a section, and an <code>h3</code> under a heading like “The senseis”.</li>
+</ul>
+<pre><code class="language-html">&lt;div class=&quot;dojo-sensei&quot;&gt;
+  &lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/jesse-disc.webp&quot; alt=&quot;GM Jesse Kraai&quot;&gt;
+  &lt;div&gt;
+    &lt;h3 class=&quot;dojo-subheading&quot;&gt;GM Jesse Kraai&lt;/h3&gt;
+    &lt;p class=&quot;dojo-body&quot;&gt;Teaches Tactics Bootcamp on Fridays, for players under 1200. Get a problem right and you score a point. Get it wrong and you lose one.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h3>ClosingBand</h3>
+<p>The end of a page: a real photo of people playing, darkened with ink, one Anton line and one main button.</p>
+<ul>
+<li><strong>Must</strong> use a real photo where the text lands on boards, tables or trees. Text never covers a face.</li>
+<li><strong>Must</strong> keep the ink layer on, so white text can be read.</li>
+<li><strong>Must</strong> come once, last.</li>
+</ul>
+<pre><code class="language-html">&lt;section class=&quot;dojo-photo&quot;&gt;
+  &lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/photos/tournament-boards.webp&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;dojo-section&quot;&gt;
+    &lt;h2 class=&quot;dojo-display&quot; style=&quot;max-width:14em&quot;&gt;The next class is already on the calendar&lt;/h2&gt;
+    &lt;p class=&quot;dojo-lead&quot; style=&quot;margin:16px 0 32px;color:var(--white)&quot;&gt;Pick a plan and bring your questions.&lt;/p&gt;
+    &lt;a class=&quot;dojo-btn dojo-btn--main&quot; href=&quot;#&quot;&gt;Choose a plan&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+<h3>EventCard</h3>
+<p>A card for one live event: a cover with the sensei, then the date, then two ways to save it.</p>
+<ul>
+<li><strong>Must</strong> put the date and time first, in the visitor’s own time zone, and name the zone.</li>
+<li><strong>Must</strong> name the host with their title.</li>
+<li><strong>Should</strong> come in ones or twos. Give two cards different covers, one ink and one blue.</li>
+<li>Keys: Tab moves through the buttons. The card itself is not a link.</li>
+</ul>
+<pre><code class="language-html">&lt;article class=&quot;dojo-card&quot;&gt;
+  &lt;div class=&quot;dojo-cover&quot;&gt;
+    &lt;img class=&quot;dojo-cover__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/jesse-disc.webp&quot; alt=&quot;&quot;&gt;
+    &lt;div class=&quot;dojo-cover__text&quot;&gt;&lt;span class=&quot;dojo-cover__title&quot;&gt;Monday orientation&lt;/span&gt;&lt;span class=&quot;dojo-cover__line&quot;&gt;Live with GM Jesse Kraai&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dojo-card__body&quot;&gt;
+    &lt;h3 class=&quot;dojo-title-lg&quot;&gt;Mon, Jan 4, 4:00 PM&lt;/h3&gt;
+    &lt;p class=&quot;dojo-small&quot;&gt;60 minutes with GM Jesse Kraai. Shown in your time, Europe/Warsaw.&lt;/p&gt;
+    &lt;div class=&quot;dojo-actions&quot;&gt;&lt;a class=&quot;dojo-btn dojo-btn--line&quot; href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: calendar --&gt;&lt;/svg&gt;Add to Google Calendar&lt;/a&gt;&lt;a class=&quot;dojo-btn dojo-btn--text&quot; href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: download --&gt;&lt;/svg&gt;Other calendars&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+</code></pre>
+<h3>CourseCard</h3>
+<p>A card for one recorded course: its cover, teacher, rating range, topics and a short description. The whole card is the link.</p>
+<ul>
+<li><strong>Must</strong> show who teaches it and the rating range it is for.</li>
+<li><strong>Must</strong> use the course’s own cover from <code>images/Class covers</code>.</li>
+<li><strong>Must</strong> cut the description at five lines or fewer.</li>
+<li><strong>Must not</strong> hold a button. The card opens the course.</li>
+<li>Keys: Tab moves to the card, Enter opens it.</li>
+</ul>
+<pre><code class="language-html">&lt;a class=&quot;dojo-card&quot; href=&quot;#&quot;&gt;
+  &lt;img class=&quot;dojo-course__cover&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/board-visualization.webp&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;dojo-card__body&quot;&gt;
+    &lt;h3 class=&quot;dojo-title&quot;&gt;Basic Board Visualization&lt;/h3&gt;
+    &lt;ul class=&quot;dojo-course__facts&quot;&gt;&lt;li&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: person --&gt;&lt;/svg&gt;GM Jesse Kraai&lt;/li&gt;&lt;li&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: rating --&gt;&lt;/svg&gt;0-1000&lt;/li&gt;&lt;/ul&gt;
+    &lt;div class=&quot;dojo-tags&quot;&gt;&lt;span class=&quot;dojo-tag&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: workshop --&gt;&lt;/svg&gt;Workshop&lt;/span&gt;&lt;span class=&quot;dojo-tag&quot;&gt;Visualization&lt;/span&gt;&lt;span class=&quot;dojo-tag&quot;&gt;Tactics&lt;/span&gt;&lt;/div&gt;
+    &lt;p class=&quot;dojo-course__text&quot;&gt;Square-color drills, knight routes and blindfold puzzles. By the end you replay one of chess’s most famous games in your head.&lt;/p&gt;
+    &lt;p class=&quot;dojo-course__count&quot;&gt;4 recordings&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/a&gt;
+</code></pre>
+<h3>WeekCalendar</h3>
+<p>The week at a glance. Green is a workshop, blue is a review, and the orange border is the class you picked. Under 900px it turns into a list by day.</p>
+<ul>
+<li><strong>Must</strong> keep green for workshops and blue for reviews, here and everywhere else.</li>
+<li><strong>Must</strong> show times in the visitor’s time zone, and say so above the calendar.</li>
+<li><strong>Must</strong> leave an empty day empty.</li>
+<li><strong>Must</strong> show the picked class in full below the calendar, with ClassDetail.</li>
+<li>Keys: Tab moves from class to class, Enter or Space picks one.</li>
+</ul>
+<pre><code class="language-html">&lt;ol class=&quot;dojo-week&quot;&gt;
+  &lt;li&gt;&lt;p class=&quot;dojo-week__day&quot;&gt;Mon &lt;b&gt;21&lt;/b&gt;&lt;/p&gt;&lt;div class=&quot;dojo-week__items&quot;&gt;
+    &lt;button class=&quot;dojo-session&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/attacking-101.webp&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;dojo-session__text&quot;&gt;&lt;b&gt;Attacking 101&lt;/b&gt;&lt;span&gt;7:00 PM&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li class=&quot;is-today&quot;&gt;&lt;p class=&quot;dojo-week__day&quot;&gt;Tue &lt;b&gt;22&lt;/b&gt;&lt;/p&gt;&lt;div class=&quot;dojo-week__items&quot;&gt;
+    &lt;button class=&quot;dojo-session dojo-session--review&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/team-steinitz.webp&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;dojo-session__text&quot;&gt;&lt;b&gt;Team Steinitz sensei review&lt;/b&gt;&lt;span&gt;6:05 PM&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;p class=&quot;dojo-week__day&quot;&gt;Wed &lt;b&gt;23&lt;/b&gt;&lt;/p&gt;&lt;div class=&quot;dojo-week__items&quot;&gt;
+    &lt;button class=&quot;dojo-session&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/london-system.webp&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;dojo-session__text&quot;&gt;&lt;b&gt;The London System&lt;/b&gt;&lt;span&gt;5:00 PM&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;dojo-session&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/checkmate-patterns.webp&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;dojo-session__text&quot;&gt;&lt;b&gt;Checkmate Patterns&lt;/b&gt;&lt;span&gt;6:00 PM&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;p class=&quot;dojo-week__day&quot;&gt;Thu &lt;b&gt;24&lt;/b&gt;&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;p class=&quot;dojo-week__day&quot;&gt;Fri &lt;b&gt;25&lt;/b&gt;&lt;/p&gt;&lt;div class=&quot;dojo-week__items&quot;&gt;
+    &lt;button class=&quot;dojo-session&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/tactics-bootcamp.webp&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;dojo-session__text&quot;&gt;&lt;b&gt;Tactics Bootcamp&lt;/b&gt;&lt;span&gt;5:00 PM&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;dojo-session dojo-session--review&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/team-steinitz.webp&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;dojo-session__text&quot;&gt;&lt;b&gt;Team Steinitz peer review&lt;/b&gt;&lt;span&gt;6:15 PM&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;p class=&quot;dojo-week__day&quot;&gt;Sat &lt;b&gt;26&lt;/b&gt;&lt;/p&gt;&lt;div class=&quot;dojo-week__items&quot;&gt;
+    &lt;button class=&quot;dojo-session&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;&lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/calculation-1000.webp&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;dojo-session__text&quot;&gt;&lt;b&gt;Calculation 1000+&lt;/b&gt;&lt;span&gt;6:00 PM&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;dojo-session&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/typical-pawn-structures.webp&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;dojo-session__text&quot;&gt;&lt;b&gt;Typical Pawn Structures&lt;/b&gt;&lt;span&gt;7:05 PM&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;p class=&quot;dojo-week__day&quot;&gt;Sun &lt;b&gt;27&lt;/b&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<h3>ClassDetail</h3>
+<p>The picked class in full, right under the calendar. Its border has the color of the class type.</p>
+<ul>
+<li><strong>Must</strong> say the type, the day, the time and the length first, then the title, the teacher and who it is for.</li>
+<li><strong>Must</strong> change with the class picked above it.</li>
+<li><strong>Should</strong> hold two sentences at most.</li>
+</ul>
+<pre><code class="language-html">&lt;article class=&quot;dojo-detail&quot;&gt;
+  &lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/class-covers/calculation-1000.webp&quot; alt=&quot;&quot;&gt;
+  &lt;div&gt;
+    &lt;p class=&quot;dojo-detail__facts&quot;&gt;&lt;span class=&quot;dojo-tag dojo-tag--workshop&quot;&gt;Workshop&lt;/span&gt;Saturday, 6:00 PM, 1 hour&lt;span&gt;For players rated 1000 and up&lt;/span&gt;&lt;/p&gt;
+    &lt;h3 class=&quot;dojo-title-lg&quot;&gt;Calculation 1000+ with IM Kostya Kavutskiy&lt;/h3&gt;
+    &lt;p class=&quot;dojo-body&quot;&gt;The skills inside calculation, with homework each week and study groups that solve it together.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+</code></pre>
+<h3>ClassCover</h3>
+<p>The 16:9 cover for a class, an event or a video. Three grounds: ink, blue, and the board. Type and portrait scale with the width. Under 400px wide the words are only part of the picture, so repeat the title as text beside it.</p>
+<ul>
+<li><strong>Must</strong> set the title in 1 to 3 words a line, two lines, over the left half only.</li>
+<li><strong>Must</strong> keep the portrait on the right, cut by the bottom edge, with the eyes above the middle.</li>
+<li><strong>Must</strong> use the board ground only for a class, and add the kimono mark there.</li>
+<li><strong>Must</strong> set a class or video title in capitals. An event title on a page stays in sentence case.</li>
+<li>For YouTube, export at 1280x720 and keep the bottom right corner free, where the video length sits.</li>
+</ul>
+<pre><code class="language-html">&lt;div class=&quot;dojo-cover dojo-cover--board&quot;&gt;
+  &lt;svg class=&quot;dojo-cover__mark&quot; viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;
+  &lt;img class=&quot;dojo-cover__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/kostya-disc.webp&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;dojo-cover__text&quot;&gt;&lt;span class=&quot;dojo-cover__title&quot;&gt;CALCULATION &lt;em&gt;1000+&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;dojo-cover__line&quot;&gt;IM Kostya Kavutskiy&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h3>VideoPoster</h3>
+<p>A class cover with a play button, and a caption that says what plays and how long it is.</p>
+<ul>
+<li><strong>Must</strong> say the length: 60 min.</li>
+<li><strong>Must</strong> place the play button clear of the face and the title.</li>
+<li><strong>Must not</strong> play by itself.</li>
+<li>Keys: Tab moves to it, Enter or Space plays it. Focus then goes to the player.</li>
+</ul>
+<pre><code class="language-html">&lt;figure&gt;
+  &lt;button class=&quot;dojo-video&quot; type=&quot;button&quot; aria-label=&quot;Watch Calculation 1000+ with IM Kostya Kavutskiy, 60 minutes&quot;&gt;
+    &lt;span class=&quot;dojo-cover dojo-cover--board&quot;&gt;
+      &lt;svg class=&quot;dojo-cover__mark&quot; viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;
+      &lt;img class=&quot;dojo-cover__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/kostya-disc.webp&quot; alt=&quot;&quot;&gt;
+      &lt;span class=&quot;dojo-cover__text&quot;&gt;&lt;span class=&quot;dojo-cover__title&quot;&gt;CALCULATION &lt;em&gt;1000+&lt;/em&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;dojo-video__box&quot;&gt;&lt;span class=&quot;dojo-video__play&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: play --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;figcaption class=&quot;dojo-small&quot;&gt;Free sample: IM Kostya Kavutskiy’s Saturday calculation class. 60 min.&lt;/figcaption&gt;
+&lt;/figure&gt;
+</code></pre>
+<h3>Carousel</h3>
+<p>Four to seven slides at 1080x1350, each with its own layout. This one has six: cover, facts, number, week, product, closing. Read “Carousels, stories and banners” before making one.</p>
+<ul>
+<li><strong>Must</strong> give every slide one idea and one layout, and never the same layout twice in a row.</li>
+<li><strong>Must</strong> put the logo on the first and last slide only.</li>
+<li><strong>Must</strong> use blue on one slide at most, for the number people should remember.</li>
+<li><strong>Must not</strong> draw buttons, swipe arrows or page numbers. Instagram already shows dots.</li>
+<li><strong>Should</strong> hold 25 words or fewer on a slide. A list slide may hold 45.</li>
+<li>For fewer slides, keep the cover and the closing, and drop the inside slide that says least.</li>
+</ul>
+<pre><code class="language-html">&lt;section class=&quot;dojo-g&quot; data-slide=&quot;cover&quot;&gt;
+  &lt;div class=&quot;dojo-g__logo&quot;&gt;&lt;svg viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;ChessDojo&lt;/div&gt;
+  &lt;h1 class=&quot;dojo-g__headline&quot; style=&quot;margin-top:56px;width:800px&quot;&gt;Inside a Dojo &lt;em&gt;live class&lt;/em&gt;&lt;/h1&gt;
+  &lt;p class=&quot;dojo-g__title&quot; style=&quot;margin-top:auto;width:330px&quot;&gt;IM Kostya Kavutskiy&lt;/p&gt;
+  &lt;img class=&quot;dojo-g__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/kostya-disc.webp&quot; alt=&quot;&quot; style=&quot;width:800px;right:-70px;bottom:-60px&quot;&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;dojo-g&quot; data-slide=&quot;facts&quot;&gt;
+  &lt;h2 class=&quot;dojo-g__heading&quot; style=&quot;margin-bottom:48px&quot;&gt;How a class works&lt;/h2&gt;
+  &lt;ul class=&quot;dojo-g__rows&quot;&gt;
+    &lt;li&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Join from your browser&lt;/h3&gt;&lt;p class=&quot;dojo-g__body&quot; style=&quot;color:var(--muted)&quot;&gt;Pick a class on the calendar and click in.&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Do the homework&lt;/h3&gt;&lt;p class=&quot;dojo-g__body&quot; style=&quot;color:var(--muted)&quot;&gt;You arrive with your own answers.&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Miss one? Watch it later&lt;/h3&gt;&lt;p class=&quot;dojo-g__body&quot; style=&quot;color:var(--muted)&quot;&gt;Every class is recorded.&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Keep talking after class&lt;/h3&gt;&lt;p class=&quot;dojo-g__body&quot; style=&quot;color:var(--muted)&quot;&gt;Each workshop has its own Discord channel.&lt;/p&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;dojo-g dojo-g--blue&quot; data-slide=&quot;number&quot;&gt;
+  &lt;p class=&quot;dojo-g__number&quot; style=&quot;margin-top:auto&quot;&gt;590+&lt;/p&gt;
+  &lt;h2 class=&quot;dojo-g__heading&quot;&gt;Classes on demand&lt;/h2&gt;
+  &lt;p class=&quot;dojo-g__body&quot; style=&quot;margin-top:32px;margin-bottom:auto;width:760px&quot;&gt;Every class is recorded, so you can watch it any time.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;dojo-g&quot; data-slide=&quot;week&quot;&gt;
+  &lt;h2 class=&quot;dojo-g__heading&quot; style=&quot;margin-bottom:48px&quot;&gt;Six classes, every week&lt;/h2&gt;
+  &lt;ul class=&quot;dojo-g__rows dojo-g__rows--days&quot;&gt;
+    &lt;li&gt;&lt;span&gt;Mon&lt;/span&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Attacking 101&lt;/h3&gt;&lt;p class=&quot;dojo-g__note&quot;&gt;IM Tatev Abrahamyan&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span&gt;Wed&lt;/span&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;The London System&lt;/h3&gt;&lt;p class=&quot;dojo-g__note&quot;&gt;GM Eugene Perelshteyn&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span&gt;Wed&lt;/span&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Checkmate Patterns&lt;/h3&gt;&lt;p class=&quot;dojo-g__note&quot;&gt;GM Josh Friedel&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span&gt;Fri&lt;/span&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Tactics Bootcamp&lt;/h3&gt;&lt;p class=&quot;dojo-g__note&quot;&gt;GM Jesse Kraai&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span&gt;Sat&lt;/span&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Calculation 1000+&lt;/h3&gt;&lt;p class=&quot;dojo-g__note&quot;&gt;IM Kostya Kavutskiy&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span&gt;Sat&lt;/span&gt;&lt;h3 class=&quot;dojo-g__title&quot;&gt;Typical Pawn Structures&lt;/h3&gt;&lt;p class=&quot;dojo-g__note&quot;&gt;IM Kostya Kavutskiy&lt;/p&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;dojo-g&quot; data-slide=&quot;product&quot;&gt;
+  &lt;h2 class=&quot;dojo-g__heading&quot;&gt;Know what to do &lt;em&gt;today&lt;/em&gt;&lt;/h2&gt;
+  &lt;p class=&quot;dojo-g__body&quot; style=&quot;margin-top:32px;color:var(--muted)&quot;&gt;The plan for your rating sets your tasks for the day and the week.&lt;/p&gt;
+  &lt;img class=&quot;dojo-g__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/product/training-plan-phone.webp&quot; alt=&quot;&quot; style=&quot;width:900px;left:90px;bottom:36px&quot;&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;dojo-g dojo-g--photo&quot; data-slide=&quot;closing&quot;&gt;
+  &lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/photos/outdoor-boards.webp&quot; alt=&quot;&quot; style=&quot;object-position:50% 100%&quot;&gt;
+  &lt;div class=&quot;dojo-g__logo&quot;&gt;&lt;svg viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;ChessDojo&lt;/div&gt;
+  &lt;h2 class=&quot;dojo-g__heading&quot; style=&quot;margin-top:auto&quot;&gt;Watch a full class free&lt;/h2&gt;
+  &lt;p class=&quot;dojo-g__url&quot; style=&quot;margin-top:20px&quot;&gt;chessdojo.club/live-classes&lt;/p&gt;
+&lt;/section&gt;
+</code></pre>
+<h3>Story</h3>
+<p>A 1080x1920 story. The top 250px and the bottom 340px stay free of text, because the app covers them.</p>
+<ul>
+<li><strong>Must</strong> keep every word between 250px and 1580px from the top. The picture may run to the edges.</li>
+<li><strong>Must</strong> give the date with a time zone.</li>
+<li><strong>Must</strong> leave 160px free under the text when the story carries a link sticker.</li>
+<li><strong>Must</strong> say one thing. A second message is a second story.</li>
+</ul>
+<pre><code class="language-html">&lt;section class=&quot;dojo-g dojo-g--story&quot;&gt;
+  &lt;div class=&quot;dojo-g__logo&quot;&gt;&lt;svg viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;ChessDojo&lt;/div&gt;
+  &lt;h1 class=&quot;dojo-g__headline&quot; style=&quot;margin-top:56px&quot;&gt;Meet a GM on &lt;em&gt;Monday&lt;/em&gt;&lt;/h1&gt;
+  &lt;p class=&quot;dojo-g__title&quot; style=&quot;margin-top:44px&quot;&gt;January 4, 10:00 AM ET&lt;/p&gt;
+  &lt;p class=&quot;dojo-g__body&quot; style=&quot;margin-top:12px;color:var(--muted)&quot;&gt;60 minutes with GM Jesse Kraai&lt;/p&gt;
+  &lt;img class=&quot;dojo-g__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/jesse-disc.webp&quot; alt=&quot;&quot; style=&quot;width:900px;left:90px;bottom:-40px&quot;&gt;
+&lt;/section&gt;
+</code></pre>
+<h3>Banners</h3>
+<p>Three wide sizes: the link preview at 1200x630, the email header at 1200x400 and the YouTube channel at 2560x1440.</p>
+<ul>
+<li><strong>Must</strong> keep the channel text and logo inside the middle 1546x423. Phones show only that part.</li>
+<li><strong>Must</strong> put words on the left and the portrait on the right in the link preview and the email header.</li>
+<li><strong>Must</strong> use a real photo under ink for the channel, since its edges are cropped on every device.</li>
+<li><strong>Must not</strong> repeat the email’s own headline in its header image.</li>
+</ul>
+<pre><code class="language-html">&lt;section class=&quot;dojo-g dojo-g--link&quot;&gt;
+  &lt;div class=&quot;dojo-g__logo&quot;&gt;&lt;svg viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;ChessDojo&lt;/div&gt;
+  &lt;h1 class=&quot;dojo-g__heading&quot; style=&quot;margin-top:auto;width:620px;font-size:92px&quot;&gt;Six live classes a week&lt;/h1&gt;
+  &lt;p class=&quot;dojo-g__note&quot; style=&quot;margin-top:20px&quot;&gt;Taught by GMs and IMs&lt;/p&gt;
+  &lt;img class=&quot;dojo-g__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/jesse-disc.webp&quot; alt=&quot;&quot; style=&quot;width:560px;right:-24px;bottom:-30px&quot;&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;dojo-g dojo-g--email dojo-g--blue&quot;&gt;
+  &lt;div class=&quot;dojo-g__logo&quot;&gt;&lt;svg viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;ChessDojo&lt;/div&gt;
+  &lt;h1 class=&quot;dojo-g__heading&quot; style=&quot;margin-top:auto;width:640px;font-size:92px&quot;&gt;Your week in the Dojo&lt;/h1&gt;
+  &lt;img class=&quot;dojo-g__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/david-disc.webp&quot; alt=&quot;&quot; style=&quot;width:420px;right:72px;bottom:-96px&quot;&gt;
+&lt;/section&gt;
+</code></pre>
+<h3>LandingPage</h3>
+<p>A whole page at 1440px, and the same page on a phone. Copy its order and its rhythm, then swap in your own content.</p>
+<p>The order: top bar, hero with something to play, the week, how a class works, the plan, prices, courses, questions, closing photo. The two lists of rows, prices and questions, have the course cards between them.</p>
+<ul>
+<li><strong>Must</strong> change the shape from one section to the next. The page never repeats a layout twice in a row.</li>
+<li><strong>Must</strong> have one <code>display</code> heading at the top, one on the closing photo, and <code>heading</code> everywhere between.</li>
+<li><strong>Should</strong> cut any section that repeats another. A page of five strong sections beats one of nine.</li>
+</ul>
+<pre><code class="language-html">&lt;div class=&quot;dojo&quot;&gt;
+  &lt;header class=&quot;dojo-topbar&quot;&gt;
+    &lt;a class=&quot;dojo-logo&quot; href=&quot;/&quot;&gt;&lt;svg viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;ChessDojo&lt;/a&gt;
+    &lt;nav aria-label=&quot;Main&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: workshop --&gt;&lt;/svg&gt;Live classes&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: pricing --&gt;&lt;/svg&gt;Pricing&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: trophy --&gt;&lt;/svg&gt;Tournaments&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: blog --&gt;&lt;/svg&gt;Blog&lt;/a&gt;
+      &lt;a class=&quot;is-account&quot; href=&quot;#&quot;&gt;Sign in&lt;/a&gt;
+      &lt;a class=&quot;is-account&quot; href=&quot;#&quot;&gt;Sign up&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;button class=&quot;dojo-topbar__menu&quot; type=&quot;button&quot; aria-label=&quot;Menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: menu --&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;dojo-section dojo-split&quot; style=&quot;grid-template-areas:none&quot;&gt;
+    &lt;div&gt;
+      &lt;h1 class=&quot;dojo-display&quot;&gt;Six live classes a week, taught by &lt;em&gt;GMs and IMs&lt;/em&gt;&lt;/h1&gt;
+      &lt;p class=&quot;dojo-lead&quot; style=&quot;margin:24px 0 32px&quot;&gt;Do the homework, bring your questions, and watch the recording when you miss one.&lt;/p&gt;
+      &lt;div class=&quot;dojo-actions&quot;&gt;
+        &lt;a class=&quot;dojo-btn dojo-btn--main&quot; href=&quot;#prices&quot;&gt;Choose a plan&lt;/a&gt;
+        &lt;a class=&quot;dojo-btn dojo-btn--line dojo-btn--large&quot; href=&quot;#week&quot;&gt;See this week&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;figure&gt;
+      &lt;button class=&quot;dojo-video&quot; type=&quot;button&quot; aria-label=&quot;Watch Calculation 1000+ with IM Kostya Kavutskiy, 60 minutes&quot;&gt;
+        &lt;span class=&quot;dojo-cover dojo-cover--board&quot;&gt;
+          &lt;svg class=&quot;dojo-cover__mark&quot; viewBox=&quot;0 0 385.44 314.15&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- kimono paths --&gt;&lt;/svg&gt;
+          &lt;img class=&quot;dojo-cover__sensei&quot; src=&quot;https://themahe.github.io/chessdojo-design/images/portraits/kostya-disc.webp&quot; alt=&quot;&quot;&gt;
+          &lt;span class=&quot;dojo-cover__text&quot;&gt;&lt;span class=&quot;dojo-cover__title&quot;&gt;CALCULATION &lt;em&gt;1000+&lt;/em&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class=&quot;dojo-video__box&quot;&gt;&lt;span class=&quot;dojo-video__play&quot;&gt;&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- icon: play --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;figcaption class=&quot;dojo-small&quot;&gt;Watch a free class: IM Kostya Kavutskiy, Calculation 1000+. 60 min.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;dojo-section dojo-section--joined&quot; id=&quot;week&quot;&gt;
+    &lt;div class=&quot;dojo-section__head&quot;&gt;
+      &lt;h2 class=&quot;dojo-heading&quot;&gt;Your week in the Dojo&lt;/h2&gt;
+      &lt;p class=&quot;dojo-lead&quot;&gt;Six workshops in green, and two sessions with your review team in blue. Times are in your time zone.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;!-- WeekCalendar: copy the WeekCalendar part here --&gt;
+    &lt;div style=&quot;margin-top:12px&quot;&gt;&lt;!-- ClassDetail: copy the ClassDetail part here --&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;dojo-section dojo-section--joined dojo-split dojo-split--right&quot;&gt;
+    &lt;!-- FactRows: copy the FactRows part here --&gt;
+    &lt;img src=&quot;https://themahe.github.io/chessdojo-design/images/photos/cafe-analysis.webp&quot; alt=&quot;Four players analyzing a game around a café table&quot; style=&quot;border-radius:var(--radius-lg)&quot;&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;dojo-section dojo-section--joined&quot;&gt;
+    &lt;!-- Steps: copy the Steps part here --&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;dojo-section dojo-section--joined&quot; id=&quot;prices&quot;&gt;
+    &lt;div class=&quot;dojo-section__head&quot;&gt;
+      &lt;h2 class=&quot;dojo-heading&quot;&gt;Two ways into live classes&lt;/h2&gt;
+      &lt;p class=&quot;dojo-lead&quot;&gt;Both come with the full training plan for your rating.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;!-- Prices: copy the Prices part here --&gt;
+    &lt;div class=&quot;dojo-actions&quot; style=&quot;margin-top:32px&quot;&gt;
+      &lt;a class=&quot;dojo-btn dojo-btn--main&quot; href=&quot;#&quot;&gt;Join with Workshops&lt;/a&gt;
+      &lt;a class=&quot;dojo-btn dojo-btn--line dojo-btn--large&quot; href=&quot;#&quot;&gt;Join with Sensei Review&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;dojo-section dojo-section--joined&quot;&gt;
+    &lt;div class=&quot;dojo-section__head&quot;&gt;
+      &lt;h2 class=&quot;dojo-heading&quot;&gt;Missed a class? They’re all here&lt;/h2&gt;
+      &lt;p class=&quot;dojo-lead&quot;&gt;Workshops members get every past course from day one.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dojo-cols-3&quot;&gt;
+      &lt;!-- CourseCard: copy the CourseCard part here --&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;dojo-section dojo-section--joined&quot; style=&quot;max-width:900px&quot;&gt;
+    &lt;!-- Questions: copy the Questions part here --&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ClosingBand: copy the ClosingBand part here --&gt;
+&lt;/div&gt;
+</code></pre>
+<h2>Icons</h2>
+<p>Filled Material icons on a 24px grid, shown at 20px. The files are white. In markup, write the shape inline so it takes the color of its text:</p>
+<p><code>&lt;svg class=&quot;dojo-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;</code> shape <code>&lt;/svg&gt;</code></p>
+<ul>
+<li><strong>Must</strong> put an icon only where it names an action or a fact: a calendar on “Add to Google Calendar”, a person before a teacher.</li>
+<li><strong>Must</strong> take a missing icon from Material Icons, filled. Mixing in another set shows.</li>
+<li><strong>Must not</strong> use one as decoration above a title, or in a colored tile.</li>
+</ul>
+<h3>Shapes</h3>
+<ul>
+<li><code>calendar</code>: a date, saving an event, the class calendar
+<code>&lt;path d=&quot;M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z&quot;/&gt;</code></li>
+<li><code>download</code>: saving a file
+<code>&lt;path d=&quot;M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z&quot;/&gt;</code></li>
+<li><code>recording</code>: recorded classes
+<code>&lt;path d=&quot;M21 3H3c-1.11 0-2 .89-2 2v12c0 1.1.89 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.11-.9-2-2-2m0 14H3V5h18zm-5-6-7 4V7z&quot;/&gt;</code></li>
+<li><code>team</code>: a review team or a cohort
+<code>&lt;path d=&quot;M12 12.75c1.63 0 3.07.39 4.24.9 1.08.48 1.76 1.56 1.76 2.73V18H6v-1.61c0-1.18.68-2.26 1.76-2.73 1.17-.52 2.61-.91 4.24-.91M4 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m1.13 1.1c-.37-.06-.74-.1-1.13-.1-.99 0-1.93.21-2.78.58C.48 14.9 0 15.62 0 16.43V18h4.5v-1.61c0-.83.23-1.61.63-2.29M20 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m4 3.43c0-.81-.48-1.53-1.22-1.85-.85-.37-1.79-.58-2.78-.58-.39 0-.76.04-1.13.1.4.68.63 1.46.63 2.29V18H24zM12 6c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3&quot;/&gt;</code></li>
+<li><code>person</code>: the teacher
+<code>&lt;path d=&quot;M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4&quot;/&gt;</code></li>
+<li><code>rating</code>: a rating range
+<code>&lt;path d=&quot;m3.5 18.49 6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z&quot;/&gt;</code></li>
+<li><code>check</code>: an item that is included or done
+<code>&lt;path d=&quot;M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z&quot;/&gt;</code></li>
+<li><code>play</code>: the play button
+<code>&lt;path d=&quot;M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18c.62-.39.62-1.29 0-1.69L9.54 5.98C8.87 5.55 8 6.03 8 6.82&quot;/&gt;</code></li>
+<li><code>close</code>: closing something
+<code>&lt;path d=&quot;M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z&quot;/&gt;</code></li>
+<li><code>chevron-down</code>: a menu that opens
+<code>&lt;path d=&quot;M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z&quot;/&gt;</code></li>
+<li><code>trophy</code>: tournaments
+<code>&lt;path d=&quot;M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2M5 8V7h2v3.82C5.84 10.4 5 9.3 5 8m14 0c0 1.3-.84 2.4-2 2.82V7h2z&quot;/&gt;</code></li>
+<li><code>pricing</code>: the pricing link
+<code>&lt;path d=&quot;M12.16 3h-.32L9.21 8.25h5.58zm4.3 5.25h5.16L19 3h-5.16zm4.92 1.5h-8.63V20.1zM11.25 20.1V9.75H2.62zM7.54 8.25 10.16 3H5L2.38 8.25z&quot;/&gt;</code></li>
+<li><code>blog</code>: the blog link
+<code>&lt;path d=&quot;M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1m-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1&quot;/&gt;</code></li>
+<li><code>shop</code>: the shop link
+<code>&lt;path d=&quot;m21.41 11.41-8.83-8.83c-.37-.37-.88-.58-1.41-.58H4c-1.1 0-2 .9-2 2v7.17c0 .53.21 1.04.59 1.41l8.83 8.83c.78.78 2.05.78 2.83 0l7.17-7.17c.78-.78.78-2.04-.01-2.83M6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8&quot;/&gt;</code></li>
+<li><code>lock</code>: secure checkout
+<code>&lt;path d=&quot;M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2m-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2m3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1z&quot;/&gt;</code></li>
+<li><code>menu</code>: the phone menu
+<code>&lt;path d=&quot;M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z&quot;/&gt;</code></li>
+<li><code>workshop</code>: live classes and workshops
+<code>&lt;path d=&quot;M8 4C8 5.10457 7.10457 6 6 6 4.89543 6 4 5.10457 4 4 4 2.89543 4.89543 2 6 2 7.10457 2 8 2.89543 8 4ZM5 16V22H3V10C3 8.34315 4.34315 7 6 7 6.82059 7 7.56423 7.32946 8.10585 7.86333L10.4803 10.1057 12.7931 7.79289 14.2073 9.20711 10.5201 12.8943 9 11.4587V22H7V16H5ZM10 5H19V14H10V16H14.3654L17.1889 22H19.3993L16.5758 16H20C20.5523 16 21 15.5523 21 15V4C21 3.44772 20.5523 3 20 3H10V5Z&quot;/&gt;</code></li>
+</ul>
+<h2>Pictures you can use</h2>
+<h3>Logos</h3>
+<p>The mark is a kimono drawn in one line, with a tiny chessboard on the chest. Each file has one ink.</p>
+<ul>
+<li><code>kimono-white.svg</code>: on ink, the top bar, the blue band and photos. <code>kimono-white-2048.png</code> is the same for tools that can’t read SVG.</li>
+<li><code>kimono-black.svg</code>: on white paper and on orange. PNG: <code>kimono-black-2048.png</code>.</li>
+<li><code>kimono-orange.svg</code>: on ink only, when the mark stands alone. PNG: <code>kimono-orange-2048.png</code>.</li>
+<li><code>app-icon-orange.svg</code>: the avatar, black mark on an orange square. PNG: <code>app-icon-orange-1024.png</code>.</li>
+</ul>
+<p>The name beside the mark is live text: ChessDojo, Barlow Condensed 600. See the Logo component.</p>
+<h3>Portraits</h3>
+<ul>
+<li><code>jesse-disc.webp</code>, <code>kostya-disc.webp</code>, <code>david-disc.webp</code>: GM Jesse Kraai, IM Kostya Kavutskiy and IM David Pruess, cut out on the orange disc, on a clear background. Use these first. For a new sensei, make a disc in <code>orange</code>.</li>
+<li><code>friedel-square.webp</code>, <code>tatev-square.webp</code>, <code>perelshteyn-square.webp</code>: GM Josh Friedel, IM Tatev Abrahamyan and GM Eugene Perelshteyn, as squares with their own background. Show them in a circle with a 5px <code>orange</code> border, up to 200px wide.</li>
+<li><code>three-senseis.webp</code>: David, Jesse and Kostya side by side, with their names in the picture.</li>
+</ul>
+<p>Never flip a portrait. Never put a disc portrait inside another circle or box.</p>
+<h3>Photos</h3>
+<ul>
+<li><code>tournament-boards.webp</code>: boards, clocks and hands, with no faces. The closing band of a page. Too short for a tall graphic.</li>
+<li><code>outdoor-boards.webp</code>: a long table of games outdoors. The faces sit in the middle, so text goes on the trees above or the boards below. Closing slides, stories, the channel banner.</li>
+<li><code>cafe-analysis.webp</code>: four players around one board. Beside text, uncovered.</li>
+</ul>
+<p>All three are on chessdojo.club. Before one goes into an ad, ask the team whether the people in it agreed to that.</p>
+<p>Behind text, a photo always has the ink layer on it (<code>dojo-photo</code> or <code>dojo-g--photo</code>). Beside text it is shown plain, with <code>radius-lg</code> corners.</p>
+<h3>Product</h3>
+<ul>
+<li><code>training-plan-phone.webp</code>: the training plan on a phone, with today’s tasks and the heatmap, on a clear background. Use it on ink only. Its panels have a soft glow of their own. That stays in the picture: don’t copy it onto anything else.</li>
+</ul>
+<p>When the app changes, take a new screenshot. Never draw the app or fake its numbers.</p>
+<h3>Class covers</h3>
+<p>The covers of real classes, 16:9, as members see them on YouTube and in the app: <code>attacking-101</code>, <code>board-visualization</code>, <code>calculation-1000</code>, <code>checkmate-patterns</code>, <code>endgame-fundamentals</code>, <code>london-system</code>, <code>tactics-bootcamp</code>, <code>team-steinitz</code>, <code>typical-pawn-structures</code>, all <code>.webp</code>.</p>
+<p>Each has its own colors, and that is fine inside a card. Don’t take a color from one for the page around it. Make new covers with the ClassCover component.</p>
+<h3>All picture links</h3>
+<ul>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/attacking-101.webp">https://themahe.github.io/chessdojo-design/images/class-covers/attacking-101.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/board-visualization.webp">https://themahe.github.io/chessdojo-design/images/class-covers/board-visualization.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/calculation-1000.webp">https://themahe.github.io/chessdojo-design/images/class-covers/calculation-1000.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/checkmate-patterns.webp">https://themahe.github.io/chessdojo-design/images/class-covers/checkmate-patterns.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/endgame-fundamentals.webp">https://themahe.github.io/chessdojo-design/images/class-covers/endgame-fundamentals.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/london-system.webp">https://themahe.github.io/chessdojo-design/images/class-covers/london-system.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/tactics-bootcamp.webp">https://themahe.github.io/chessdojo-design/images/class-covers/tactics-bootcamp.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/team-steinitz.webp">https://themahe.github.io/chessdojo-design/images/class-covers/team-steinitz.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/class-covers/typical-pawn-structures.webp">https://themahe.github.io/chessdojo-design/images/class-covers/typical-pawn-structures.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/app-icon-orange-1024.png">https://themahe.github.io/chessdojo-design/images/logos/app-icon-orange-1024.png</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/app-icon-orange.svg">https://themahe.github.io/chessdojo-design/images/logos/app-icon-orange.svg</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/chessdojo-logo-clear.png">https://themahe.github.io/chessdojo-design/images/logos/chessdojo-logo-clear.png</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/chessdojo-logo.png">https://themahe.github.io/chessdojo-design/images/logos/chessdojo-logo.png</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/kimono-black-2048.png">https://themahe.github.io/chessdojo-design/images/logos/kimono-black-2048.png</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/kimono-black.svg">https://themahe.github.io/chessdojo-design/images/logos/kimono-black.svg</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/kimono-orange-2048.png">https://themahe.github.io/chessdojo-design/images/logos/kimono-orange-2048.png</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/kimono-orange.svg">https://themahe.github.io/chessdojo-design/images/logos/kimono-orange.svg</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/kimono-white-2048.png">https://themahe.github.io/chessdojo-design/images/logos/kimono-white-2048.png</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/logos/kimono-white.svg">https://themahe.github.io/chessdojo-design/images/logos/kimono-white.svg</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/photos/cafe-analysis.webp">https://themahe.github.io/chessdojo-design/images/photos/cafe-analysis.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/photos/outdoor-boards.webp">https://themahe.github.io/chessdojo-design/images/photos/outdoor-boards.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/photos/tournament-boards.webp">https://themahe.github.io/chessdojo-design/images/photos/tournament-boards.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/portraits/david-disc.webp">https://themahe.github.io/chessdojo-design/images/portraits/david-disc.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/portraits/friedel-square.webp">https://themahe.github.io/chessdojo-design/images/portraits/friedel-square.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/portraits/jesse-disc.webp">https://themahe.github.io/chessdojo-design/images/portraits/jesse-disc.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/portraits/kostya-disc.webp">https://themahe.github.io/chessdojo-design/images/portraits/kostya-disc.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/portraits/perelshteyn-square.webp">https://themahe.github.io/chessdojo-design/images/portraits/perelshteyn-square.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/portraits/tatev-square.webp">https://themahe.github.io/chessdojo-design/images/portraits/tatev-square.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/portraits/three-senseis.webp">https://themahe.github.io/chessdojo-design/images/portraits/three-senseis.webp</a></li>
+<li><a href="https://themahe.github.io/chessdojo-design/images/product/training-plan-phone.webp">https://themahe.github.io/chessdojo-design/images/product/training-plan-phone.webp</a></li>
+</ul>
+<h2>Check before you show it</h2>
+<p>Run this on the rendered result, not on the code. Look at a page at 1440px and at 390px. Look at a graphic at full size and at 390px wide.</p>
+<p>Answer every line. One “no” means fix it and start again from the first line. The work is done when a full pass has no “no” in it.</p>
+<h3>1. Is it ours?</h3>
+<ul>
+<li>Cover the logo with your thumb. Is it still clearly ChessDojo?</li>
+<li>Are at least two of the five things from “What makes it ours” on it?</li>
+<li>Swap the name for another chess site’s. Do the headings stop making sense?</li>
+<li>Does every color, size and space come from “Values”?</li>
+<li>Did each section or slide take a different shape from the one before it?</li>
+</ul>
+<h3>2. Is it true?</h3>
+<ul>
+<li>Can you name the source and the date of every price, number, date and quote?</li>
+<li>Is every person real, with their right title and spelling?</li>
+<li>Is every board a legal position?</li>
+<li>Is every deadline a real one?</li>
+</ul>
+<h3>3. Does it work?</h3>
+<ul>
+<li>Is all text at least 15px on a page, or 34px on a 1080px graphic?</li>
+<li>Does text reach 4.5:1 contrast, or 3:1 at 24px and larger?</li>
+<li>Is every button and link at least 44px high on a phone?</li>
+<li>Is nothing cut off, overlapping, or wider than the screen?</li>
+<li>Are all words inside the safe area, and off every face?</li>
+<li>Can you reach and see every control with the Tab key?</li>
+<li>Is there one main button per screen, and none drawn into an image?</li>
+</ul>
+<h3>4. Slop scan</h3>
+<p>These are the marks of a design nobody decided on. Find each one that is there and make the change.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>If you see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A small label above a heading</td>
+<td>Delete it, or put its fact in the heading</td>
+</tr>
+<tr>
+<td>Three matching cards with an icon, a title and a line</td>
+<td>FactRows on ink</td>
+</tr>
+<tr>
+<td>A card around something you can’t join, open or buy</td>
+<td>Take the box away and use a hairline</td>
+</tr>
+<tr>
+<td>A card inside a card</td>
+<td>Keep the outer one</td>
+</tr>
+<tr>
+<td>Everything centered</td>
+<td>Left-align it</td>
+</tr>
+<tr>
+<td>Glow, blur, glass, colored shadow, light in the corners, anywhere but inside the app picture</td>
+<td>Flat ink</td>
+</tr>
+<tr>
+<td>Purple, or any gradient past the three in the README, outside a real class cover</td>
+<td>A token</td>
+</tr>
+<tr>
+<td>Gradient or outlined text</td>
+<td>White, or one phrase in orange</td>
+</tr>
+<tr>
+<td>Orange on something that isn’t on the README’s list</td>
+<td>White or muted</td>
+</tr>
+<tr>
+<td>Particles, sparkles, grids, blobs, ghost numbers</td>
+<td>Empty space</td>
+</tr>
+<tr>
+<td>Emoji, or an icon on every row</td>
+<td>Words</td>
+</tr>
+<tr>
+<td>An arrow on a button or in a heading</td>
+<td>The verb alone</td>
+</tr>
+<tr>
+<td>A pill-shaped button or count</td>
+<td>A 4px corner, or plain text</td>
+</tr>
+<tr>
+<td>A colored bar down the left side of a box</td>
+<td>A hairline above</td>
+</tr>
+<tr>
+<td>A drawn, generated or stock person, board or phone</td>
+<td>A real photo, or the real app</td>
+</tr>
+<tr>
+<td>Numbers on things that have no order</td>
+<td>Rows without numbers</td>
+</tr>
+<tr>
+<td>A number that surprises nobody</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>“Most popular”, five stars, “trusted by”</td>
+<td>A named member’s own words, or nothing</td>
+</tr>
+<tr>
+<td>Things that fade in, float, pulse or count up</td>
+<td>Things that are already there</td>
+</tr>
+<tr>
+<td>Unlock, elevate, master, seamless, journey, next level</td>
+<td>What actually happens</td>
+</tr>
+<tr>
+<td>“It’s not X, it’s Y”, or three short claims in a row</td>
+<td>One plain sentence</td>
+</tr>
+<tr>
+<td>A dash used as punctuation</td>
+<td>A full stop or a comma</td>
+</tr>
+<tr>
+<td>A heading that fits any company</td>
+<td>One only the Dojo could write</td>
+</tr>
+</tbody></table></div>
+<h3>5. Hand it over</h3>
+<p>End your message with four short lines:</p>
+<ul>
+<li><strong>Checked:</strong> the widths you looked at, and that sections 1 to 4 passed</li>
+<li><strong>Sources:</strong> where each price, date, number and quote came from</li>
+<li><strong>New:</strong> anything you built that isn’t in the system</li>
+<li><strong>Not checked:</strong> what you couldn’t verify, said plainly</li>
+</ul>
+
+
+</main></body>
+</html>
